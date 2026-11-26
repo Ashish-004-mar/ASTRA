@@ -431,6 +431,20 @@ export function deleteSample(id: string): AquaGuardState {
 }
 
 /**
+ * Resets today's hydration logs back to standard baseline (1,750 mL).
+ */
+export function resetHydrationLogs(): AquaGuardState {
+  const current = getAquaGuardState();
+  current.consumptionLogs = [
+    { id: "wlog-1", missionDay: 147, timestamp: "2026-11-14T07:15:00.000Z", timeFormatted: "07:15 UTC", amountMl: 500, source: "Galley PWD Hot (Tea/Hydration)" },
+    { id: "wlog-2", missionDay: 147, timestamp: "2026-11-14T09:45:00.000Z", timeFormatted: "09:45 UTC", amountMl: 750, source: "Galley PWD Ambient (Electrolyte Pouch)" },
+    { id: "wlog-3", missionDay: 147, timestamp: "2026-11-14T13:30:00.000Z", timeFormatted: "13:30 UTC", amountMl: 500, source: "Post-Workout CEVIS Rehydration Pouch" },
+  ];
+  saveAquaGuardState(current);
+  return current;
+}
+
+/**
  * Resets state back to factory defaults.
  */
 export function resetAquaGuardToDefaults(): AquaGuardState {

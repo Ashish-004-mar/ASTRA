@@ -107,12 +107,12 @@ export default function MentalWellnessSubpage({ onBack }: MentalWellnessSubpageP
     <div className="subpage-container">
       {/* Header */}
       <div className="subpage-header">
-        <button className="button outline back-button" onClick={onBack} aria-label="Go back">
-          <ArrowLeft size={16} /> BACK TO MY HEALTH
+        <button className="button outline back-button" onClick={onBack} aria-label="Go back to Health">
+          <ArrowLeft size={16} /> Back to Health
         </button>
         <div className="subpage-title-box">
           <div className="eyebrow">
-            MY HEALTH <span>/</span> MENTAL WELLNESS & COGNITIVE VIGILANCE
+            HEALTH <span>/</span> FEEL BETTER &amp; BEHAVIORAL HEALTH
           </div>
           <h1>BEHAVIORAL HEALTH & REACTION MONITOR</h1>
           <p className="subpage-subtitle">

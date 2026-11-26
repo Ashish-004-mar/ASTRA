@@ -169,7 +169,7 @@ export default function ReportModal({
                   ) : (
                     <AlertTriangle size={13} />
                   )}
-                  {reportData.status}
+                  {reportData.status === "NOMINAL" ? "NORMAL" : reportData.status}
                 </div>
               </div>
 
@@ -185,7 +185,7 @@ export default function ReportModal({
               >
                 <h3>
                   {reportData.status === "NOMINAL"
-                    ? "Daily Telemetry: NOMINAL BASELINE"
+                    ? "Daily Telemetry: NORMAL BASELINE"
                     : "Daily Telemetry: ATTENTION PATTERN DETECTED"}
                 </h3>
                 <p>{reportData.reasons[0]}</p>
@@ -266,7 +266,7 @@ export default function ReportModal({
                     ))}
                   </div>
                   <p className="item-desc">
-                    Resting observation trend. Sustained heart rate &gt;10% above baseline over 3 readings prompts Attention status.
+                    Resting observation trend. Sustained heart rate &gt;10% above baseline over 3 observations prompts Attention status.
                   </p>
                 </div>
 
@@ -286,7 +286,7 @@ export default function ReportModal({
                     ))}
                   </div>
                   <p className="item-desc">
-                    Nominal space suit and habitat atmosphere maintains partial pressure of oxygen between 95% and 100%.
+                    Normal space suit and habitat atmosphere maintains partial pressure of oxygen between 95% and 100%.
                   </p>
                 </div>
 

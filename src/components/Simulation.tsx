@@ -1,8 +1,23 @@
-import { Play, Pause, RotateCcw, FastForward } from "lucide-react";
+import { Play, Pause, RotateCcw, FastForward, Square } from "lucide-react";
 import { useStore } from "../state/store";
 import type { Scenario } from "../types";
-export default function Simulation() {
+
+export default function Simulation({ onStart }: { onStart?: () => void }) {
   const { mission, scenario, run, tick, reset } = useStore();
+
+  const handleStartToggle = () => {
+    const nextRunning = !mission.running;
+    run(nextRunning);
+    if (nextRunning && onStart) {
+      onStart();
+    }
+  };
+
+  const handleStop = () => {
+    run(false);
+    reset();
+  };
+
   return (
     <section className="panel simulation">
       <div>
@@ -27,7 +42,7 @@ export default function Simulation() {
       <div className="sim-controls">
         <button
           className="button primary"
-          onClick={() => run(!mission.running)}
+          onClick={handleStartToggle}
         >
           {mission.running ? <Pause size={14} /> : <Play size={14} />}{" "}
           {mission.running
@@ -35,6 +50,14 @@ export default function Simulation() {
             : mission.hour
               ? "RESUME"
               : "START MISSION SIMULATION"}
+        </button>
+        <button
+          className="icon-button"
+          title="Stop and reset to baseline"
+          aria-label="Stop simulation"
+          onClick={handleStop}
+        >
+          <Square size={14} />
         </button>
         <button
           className="icon-button"

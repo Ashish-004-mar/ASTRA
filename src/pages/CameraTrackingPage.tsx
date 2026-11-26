@@ -80,18 +80,18 @@ export default function CameraTrackingPage() {
 
         {/* Right Column: Advanced Body Analysis & Biometric Telemetry Station */}
         <div className="body-analysis-station-column">
-          <div className="panel telemetry-station-card">
-            <div className="station-header">
-              <div className="station-title-group">
-                <span className="eyebrow">AEROSPACE BIOMETRIC TELEMETRY</span>
-                <h2>BODY ANALYSIS · {region.toUpperCase()}</h2>
+          <div className="panel telemetry-station-card" style={{ padding: "26px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)" }}>
+            <div className="station-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "14px", marginBottom: "18px" }}>
+              <div className="station-title-group" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.88rem", letterSpacing: "0.1em", fontWeight: 700, textTransform: "uppercase", display: "inline-block" }}>AEROSPACE BIOMETRIC TELEMETRY</span>
+                <h2 style={{ fontSize: "1.45rem", color: "#ffffff", fontWeight: 700, margin: 0, letterSpacing: "0.04em" }}>BODY ANALYSIS · {region.toUpperCase()}</h2>
               </div>
-              <span className="region-tag-pill">{region} REGION</span>
+              <span className="region-tag-pill" style={{ padding: "6px 14px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.08em", background: "rgba(0, 240, 255, 0.15)", border: "1px solid rgba(0, 240, 255, 0.35)", color: "#00f0ff" }}>{region} REGION</span>
             </div>
 
-            <div className="tagline-box">
-              <Sparkles size={15} className="accent-cyan" />
-              <h3>
+            <div className="tagline-box" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "14px 18px", borderRadius: "10px", background: "rgba(8, 16, 26, 0.7)", border: "1px solid rgba(151, 189, 196, 0.2)", margin: "16px 0 20px 0" }}>
+              <Sparkles size={16} className="accent-cyan" />
+              <h3 style={{ fontSize: "1rem", color: "#e2f4f8", letterSpacing: "0.03em", fontWeight: 600, margin: 0 }}>
                 {region === "Chest"
                   ? "At the heart of your health."
                   : region === "Head"
@@ -151,7 +151,7 @@ export default function CameraTrackingPage() {
                         className="saturation-fill"
                         style={{ width: `${Math.min(100, r.spo2)}%` }}
                       />
-                      <span className="saturation-tag">Nominal Arterial Perfusion</span>
+                      <span className="saturation-tag">Normal Blood Oxygen</span>
                     </div>
                   </div>
                 </>
@@ -179,7 +179,7 @@ export default function CameraTrackingPage() {
                     </div>
                     <div className="saturation-track">
                       <div className="saturation-fill blue" style={{ width: "88%" }} />
-                      <span className="saturation-tag">Circadian Stability Nominal</span>
+                      <span className="saturation-tag">Circadian Rhythm Normal</span>
                     </div>
                   </div>
 
@@ -239,7 +239,7 @@ export default function CameraTrackingPage() {
                         className="saturation-fill green"
                         style={{ width: `${Math.min(100, r.activity)}%` }}
                       />
-                      <span className="saturation-tag">Musculoskeletal Countermeasure Nominal</span>
+                      <span className="saturation-tag">Muscle &amp; Exercise Activity Normal</span>
                     </div>
                   </div>
                 </>
@@ -247,12 +247,12 @@ export default function CameraTrackingPage() {
             </div>
 
             {/* Narrative Context Card */}
-            <div className="narrative-callout-box">
-              <div className="narrative-header">
+            <div className="narrative-callout-box" style={{ padding: "18px 22px", borderRadius: "10px", background: "rgba(0, 240, 255, 0.08)", border: "1px solid rgba(0, 240, 255, 0.25)", margin: "22px 0" }}>
+              <div className="narrative-header" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span className="live-dot" />
-                <strong>CLINICAL INTERPRETATION</strong>
+                <strong style={{ fontSize: "0.88rem", letterSpacing: "0.08em", color: "#00f0ff", fontWeight: 700 }}>CLINICAL INTERPRETATION</strong>
               </div>
-              <p>
+              <p style={{ fontSize: "0.95rem", lineHeight: 1.6, color: "#cbd5e1", letterSpacing: "0.03em", margin: "10px 0 0 0" }}>
                 {region === "Chest"
                   ? "6% above resting baseline. No persistent attention pattern. Cardiovascular telemetry remains within predicted spaceflight parameters."
                   : region === "Head"
@@ -265,7 +265,7 @@ export default function CameraTrackingPage() {
             <div className="station-action-buttons">
               <button
                 type="button"
-                className="button primary full-action-btn"
+                className="button primary full-action-btn" style={{ minHeight: "44px", fontSize: "0.92rem", fontWeight: 700, letterSpacing: "0.06em", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%" }}
                 onClick={() => trend(regionMetrics[region][0])}
               >
                 <span>VIEW TREND IN MY HEALTH</span>

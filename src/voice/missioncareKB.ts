@@ -36,7 +36,7 @@ export const missioncareKB: KnowledgeEntry[] = [
     questionHinglish: ["spo2 kaise measure kare", "oxygen saturation measurement space", "pulse oximeter use"],
     keywords: ["spo2", "oxygen", "saturation", "oximeter", "pulse", "perfusion", "hypoxia"],
     answerEn:
-      "Open the 'Vital Measurement Guide' in MissionCare and select 'Oxygen Saturation (SpO2)'. Ensure the crewmate's fingers are warm and free of moisture or dark polish, attach the pulse oximeter sensor firmly to the index or middle finger, and wait 15-30 seconds for a stable waveform. Note that webcams cannot clinically measure SpO2, and microgravity peripheral vasoconstriction may affect readings.",
+      "Open the 'Vital Measurement Guide' in MissionCare and select 'Oxygen Saturation (SpO2)'. Ensure the crewmate's fingers are warm and free of moisture or dark polish, attach the pulse oximeter sensor firmly to the index or middle finger, and wait 15-30 seconds for a stable waveform. Note that webcams cannot clinically measure SpO2, and microgravity peripheral vasoconstriction may affect measurements.",
     answerHi:
       "MissionCare में 'Vital Measurement Guide' खोलें और 'Oxygen Saturation (SpO2)' चुनें। उंगलियों को गर्म और सूखा रखें, पल्स ऑक्सीमीटर सेंसर को तर्जनी या मध्यमा उंगली पर लगाएं और स्थिर रीडिंग आने तक 15-30 सेकंड प्रतीक्षा करें। ध्यान दें कि वेबकैम से SpO2 नहीं नापा जा सकता और माइक्रोग्रैविटी में रक्त प्रवाह में बदलाव से रीडिंग प्रभावित हो सकती है।",
   },

@@ -39,23 +39,12 @@ class AudioAlertManager {
 
   private canPlayAudio(): boolean {
     if (typeof window === "undefined") return false;
-    if (
-      "userActivation" in navigator &&
-      (navigator as unknown as { userActivation?: { hasBeenActive: boolean } }).userActivation
-    ) {
-      return Boolean(
-        (navigator as unknown as { userActivation: { hasBeenActive: boolean } }).userActivation
-          .hasBeenActive
-      );
-    }
     return true;
   }
 
   private initAudio(): boolean {
-    if (!this.canPlayAudio()) {
-      return false;
-    }
-    if (!this.audioCtx && typeof window !== "undefined") {
+    if (typeof window === "undefined") return false;
+    if (!this.audioCtx || this.audioCtx.state === "closed") {
       const AudioContextClass =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -67,10 +56,30 @@ class AudioAlertManager {
         }
       }
     }
-    if (this.audioCtx && this.audioCtx.state === "suspended") {
+    if (this.audioCtx && (this.audioCtx.state === "suspended" || this.audioCtx.state === "interrupted")) {
       this.audioCtx.resume().catch(() => {});
     }
     return Boolean(this.audioCtx);
+  }
+
+  private cleanUpOscillators() {
+    try {
+      this.sirenOsc1?.stop();
+      this.sirenOsc1?.disconnect();
+      this.sirenOsc2?.stop();
+      this.sirenOsc2?.disconnect();
+      this.lfo?.stop();
+      this.lfo?.disconnect();
+      this.lfoGain?.disconnect();
+      this.masterGain?.disconnect();
+    } catch {}
+
+    this.sirenOsc1 = null;
+    this.sirenOsc2 = null;
+    this.lfo = null;
+    this.lfoGain = null;
+    this.masterGain = null;
+    this.isSounding = false;
   }
 
   private notify() {
@@ -92,8 +101,15 @@ class AudioAlertManager {
    * 3. Speaks: "Caution! [Hazard Name]. [Hazard Reason]"
    * 4. Resumes periodic warning pulse until silenced.
    */
-  public triggerAlert(alert: ActiveAlert) {
+  public triggerAlert(alert: ActiveAlert, forceUnmute = true) {
+    if (forceUnmute) {
+      this.isMuted = false;
+    }
     this.activeAlerts.set(alert.id, alert);
+    this.initAudio();
+    if (this.audioCtx && (this.audioCtx.state === "suspended" || this.audioCtx.state === "interrupted")) {
+      this.audioCtx.resume().catch(() => {});
+    }
     if (!this.isMuted && (alert.severity === "CRITICAL" || alert.severity === "CAUTION")) {
       this.playSirenWithVoice(alert, false);
     }
@@ -110,6 +126,7 @@ class AudioAlertManager {
     );
     if (!hasRemainingCritical) {
       this.stopSirenSound();
+      this.isMuted = false;
     }
     this.notify();
   }
@@ -128,6 +145,7 @@ class AudioAlertManager {
     );
     if (!hasRemainingCritical) {
       this.stopSirenSound();
+      this.isMuted = false;
     }
     this.notify();
   }
@@ -163,9 +181,17 @@ class AudioAlertManager {
    * Synthesizes the authentic aerospace siren sound using Web Audio oscillators.
    */
   private startSirenSound(severity: AlertSeverity = "CRITICAL") {
-    if (this.isSounding) return;
     if (!this.initAudio()) return;
     if (!this.audioCtx) return;
+
+    if (this.audioCtx.state === "suspended" || this.audioCtx.state === "interrupted") {
+      try {
+        this.audioCtx.resume();
+      } catch {}
+    }
+
+    // Cleanly stop any existing oscillators first
+    this.cleanUpOscillators();
 
     try {
       const now = this.audioCtx.currentTime;
@@ -173,7 +199,7 @@ class AudioAlertManager {
       // Master gain for volume control
       this.masterGain = this.audioCtx.createGain();
       this.masterGain.gain.setValueAtTime(0.001, now);
-      this.masterGain.gain.linearRampToValueAtTime(0.24, now + 0.1);
+      this.masterGain.gain.linearRampToValueAtTime(0.24, now + 0.08);
       this.masterGain.connect(this.audioCtx.destination);
 
       if (severity === "CRITICAL") {
@@ -332,15 +358,18 @@ class AudioAlertManager {
         utterance.voice = voice;
       }
 
-      utterance.onend = () => {
+      let completed = false;
+      const finish = () => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(watchdog);
         this.isSpeakingAlert = false;
         onDone?.();
       };
 
-      utterance.onerror = () => {
-        this.isSpeakingAlert = false;
-        onDone?.();
-      };
+      const watchdog = setTimeout(finish, 6000);
+      utterance.onend = finish;
+      utterance.onerror = finish;
 
       window.speechSynthesis.speak(utterance);
     } catch {
@@ -370,41 +399,15 @@ class AudioAlertManager {
    */
   public stopSirenSound() {
     this.clearVoiceTimers();
-    if (typeof window !== "undefined" && "speechSynthesis" in window && this.isSpeakingAlert) {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
       } catch {}
     }
     this.isSpeakingAlert = false;
 
-    if (!this.isSounding) return;
-    if (this.masterGain && this.audioCtx) {
-      try {
-        const now = this.audioCtx.currentTime;
-        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.08);
-      } catch {}
-    }
-
-    setTimeout(() => {
-      try {
-        this.sirenOsc1?.stop();
-        this.sirenOsc1?.disconnect();
-        this.sirenOsc2?.stop();
-        this.sirenOsc2?.disconnect();
-        this.lfo?.stop();
-        this.lfo?.disconnect();
-        this.lfoGain?.disconnect();
-        this.masterGain?.disconnect();
-      } catch {}
-
-      this.sirenOsc1 = null;
-      this.sirenOsc2 = null;
-      this.lfo = null;
-      this.lfoGain = null;
-      this.masterGain = null;
-      this.isSounding = false;
-      this.notify();
-    }, 100);
+    this.cleanUpOscillators();
+    this.notify();
   }
 
   /**
@@ -412,6 +415,10 @@ class AudioAlertManager {
    */
   public testSiren() {
     this.isMuted = false;
+    this.initAudio();
+    if (this.audioCtx && this.audioCtx.state === "suspended") {
+      this.audioCtx.resume().catch(() => {});
+    }
     const testAlert: ActiveAlert = {
       id: "audio-system-test",
       source: "System",
@@ -429,6 +436,10 @@ class AudioAlertManager {
    */
   public unmute() {
     this.isMuted = false;
+    this.initAudio();
+    if (this.audioCtx && this.audioCtx.state === "suspended") {
+      this.audioCtx.resume().catch(() => {});
+    }
     const criticalAlert = Array.from(this.activeAlerts.values()).find(
       (a) => a.severity === "CRITICAL" || a.severity === "CAUTION",
     );

@@ -72,92 +72,95 @@ export default function CabinEnvironmentSubpage({ onBack }: CabinEnvironmentSubp
     <div className="subpage-container">
       {/* Header */}
       <div className="subpage-header">
-        <button className="button outline back-button" onClick={onBack} aria-label="Go back">
-          <ArrowLeft size={16} /> BACK TO SPACE
+        <button className="button outline back-button" onClick={onBack} aria-label="Go back to Space">
+          <ArrowLeft size={16} /> Back to Space
         </button>
         <div className="subpage-title-box">
           <div className="eyebrow">
-            SPACE <span>/</span> HOSTILE OR CLOSED CABIN ENVIRONMENT
+            SPACE <span>/</span> AIR &amp; TEMPERATURE
           </div>
-          <h1>CABIN ENVIRONMENT & ECLSS LIFE SUPPORT</h1>
+          <h1>Air &amp; Temperature</h1>
           <p className="subpage-subtitle">
-            Atmospheric composition, carbon dioxide scrubbing, temperature, and humidity monitoring.
+            Check the air and temperature inside your spacecraft.
           </p>
         </div>
       </div>
 
       {/* NASA Context */}
-      <section className="panel research-context-panel">
-        <div className="context-head">
+      <section className="panel research-context-panel" style={{ padding: "20px 24px", borderRadius: "12px", background: "rgba(10, 24, 34, 0.92)", border: "1px solid rgba(0, 240, 255, 0.25)", marginBottom: "20px" }}>
+        <div className="context-head" style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", letterSpacing: "0.08em", color: "#00f0ff", fontWeight: 700, marginBottom: "8px" }}>
           <Info size={16} className="accent-cyan" />
-          <strong>NASA ENVIRONMENTAL LIFE SUPPORT SYSTEMS (ECLSS) CONTEXT</strong>
+          <strong>NASA CABIN ENVIRONMENT &amp; LIFE SUPPORT CONTEXT</strong>
         </div>
-        <p>
-          In a closed spacecraft habitat, absence of natural convection can cause exhaled carbon dioxide to form stagnant pockets around sleeping crew. Elevated CO₂ concentrations (above ~3.0 to 4.0 mmHg) are associated with headaches, lethargy, cognitive fog, and increased intracranial pressure. NASA monitors cabin air continuously with automated scrubbing assemblies (CDRA).
+        <p style={{ fontSize: "0.92rem", color: "#cbd5e1", lineHeight: 1.6, margin: "0 0 10px 0" }}>
+          In a closed spacecraft habitat, without natural gravity convection, exhaled carbon dioxide can form pockets around sleeping crew. Elevated CO₂ concentrations (above ~3.0 mmHg / 3800 ppm) can cause headaches, fatigue, or cognitive slowing. Automated air scrubbers (CDRA) clean the air continuously.
         </p>
         <a
           href="https://www.nasa.gov/hrp/hazards/hostile-closed-environments/"
           target="_blank"
           rel="noreferrer"
           className="research-link"
+          style={{ fontSize: "0.85rem", color: "#7dd3fc", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "none" }}
         >
-          NASA HRP Hostile & Closed Environments Research ↗
+          NASA HRP Hostile &amp; Closed Environments Research ↗
         </a>
       </section>
 
       {/* Key Metrics Row */}
-      <div className="metrics-summary-row">
-        <div className={`metric-box ${isElevated ? "warning-box" : ""}`}>
-          <span className="metric-label">CABIN CO₂ LEVEL</span>
-          <div className="metric-value-row">
-            <span className="big-val">{currentReading.co2Ppm}</span>
-            <span className="unit">PPM</span>
+      <div className="metrics-summary-row" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginBottom: "22px" }}>
+        <div className={`metric-box ${isElevated ? "warning-box" : ""}`} style={{ padding: "18px 20px", borderRadius: "12px", background: isElevated ? "rgba(45, 25, 10, 0.85)" : "rgba(10, 24, 34, 0.92)", border: isElevated ? "1px solid #f59e0b" : "1px solid rgba(0, 240, 255, 0.25)", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <span className="metric-label" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.06em" }}>CARBON DIOXIDE (CO₂)</span>
+          <div className="metric-value-row" style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
+            <span className="big-val" style={{ fontSize: "2rem", fontWeight: 800, color: isElevated ? "#fbbf24" : "#ffffff" }}>{currentReading.co2Ppm}</span>
+            <span className="unit" style={{ fontSize: "0.95rem", color: "#7dd3fc", fontWeight: 600 }}>ppm</span>
           </div>
-          <small className="metric-meta">
-            {currentReading.co2MmHg} mmHg · Ref limit: 3800 PPM (3.0 mmHg)
+          <small className="metric-meta" style={{ fontSize: "0.84rem", color: "#cbd5e1", lineHeight: 1.45 }}>
+            {isElevated
+              ? "Elevated level: Air scrubbers are working to reduce CO₂."
+              : "Normal fresh air in your spacecraft. Keeps your head clear."}
           </small>
         </div>
 
-        <div className="metric-box">
-          <span className="metric-label">HABITAT TEMPERATURE</span>
-          <div className="metric-value-row">
-            <span className="big-val">{currentReading.temperatureC}</span>
-            <span className="unit">°C</span>
+        <div className="metric-box" style={{ padding: "18px 20px", borderRadius: "12px", background: "rgba(10, 24, 34, 0.92)", border: "1px solid rgba(0, 240, 255, 0.25)", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <span className="metric-label" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.06em" }}>CABIN TEMPERATURE</span>
+          <div className="metric-value-row" style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
+            <span className="big-val" style={{ fontSize: "2rem", fontWeight: 800, color: "#ffffff" }}>{currentReading.temperatureC}</span>
+            <span className="unit" style={{ fontSize: "0.95rem", color: "#7dd3fc", fontWeight: 600 }}>°C ({Math.round((currentReading.temperatureC * 9) / 5 + 32)}°F)</span>
           </div>
-          <small className="metric-meta">Nominal range: 21.0 - 24.0 °C</small>
+          <small className="metric-meta" style={{ fontSize: "0.84rem", color: "#cbd5e1", lineHeight: 1.45 }}>Comfortable temperature (Normal range: 21–24°C / 70–75°F).</small>
         </div>
 
-        <div className="metric-box">
-          <span className="metric-label">RELATIVE HUMIDITY</span>
-          <div className="metric-value-row">
-            <span className="big-val">{currentReading.humidityPct}</span>
-            <span className="unit">%</span>
+        <div className="metric-box" style={{ padding: "18px 20px", borderRadius: "12px", background: "rgba(10, 24, 34, 0.92)", border: "1px solid rgba(0, 240, 255, 0.25)", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <span className="metric-label" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.06em" }}>CABIN HUMIDITY</span>
+          <div className="metric-value-row" style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
+            <span className="big-val" style={{ fontSize: "2rem", fontWeight: 800, color: "#ffffff" }}>{currentReading.humidityPct}</span>
+            <span className="unit" style={{ fontSize: "0.95rem", color: "#7dd3fc", fontWeight: 600 }}>%</span>
           </div>
-          <small className="metric-meta">Target range: 40 - 55%</small>
+          <small className="metric-meta" style={{ fontSize: "0.84rem", color: "#cbd5e1", lineHeight: 1.45 }}>Healthy moisture level (Normal range: 40–55%).</small>
         </div>
 
-        <div className="metric-box">
-          <span className="metric-label">ECLSS SCRUBBER STATUS</span>
-          <div className="metric-value-row">
-            <span className="big-val">
-              {isElevated ? "CYCLE 2 BOOST" : "ACTIVE NOMINAL"}
+        <div className="metric-box" style={{ padding: "18px 20px", borderRadius: "12px", background: "rgba(10, 24, 34, 0.92)", border: "1px solid rgba(0, 240, 255, 0.25)", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <span className="metric-label" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.06em" }}>AIR SCRUBBER STATUS</span>
+          <div className="metric-value-row" style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
+            <span className="big-val" style={{ fontSize: "1.55rem", fontWeight: 800, color: isElevated ? "#fbbf24" : "#34d399" }}>
+              {isElevated ? "CYCLE 2 BOOST" : "ACTIVE NORMAL"}
             </span>
           </div>
-          <small className="metric-meta">SIMULATED CABIN SENSOR DATA</small>
+          <small className="metric-meta" style={{ fontSize: "0.84rem", color: "#cbd5e1", lineHeight: 1.45 }}>Simulated cabin life support data</small>
         </div>
       </div>
 
       {/* Scenario Simulation Controls */}
-      <section className="panel scenario-selector-panel">
-        <div className="panel-heading">
+      <section className="panel scenario-selector-panel" style={{ padding: "20px 24px", borderRadius: "12px", background: "rgba(10, 24, 34, 0.92)", border: "1px solid rgba(0, 240, 255, 0.25)", marginBottom: "22px" }}>
+        <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "10px" }}>
           <div>
-            <span className="eyebrow">DETERMINISTIC CABIN SIMULATION</span>
-            <h2>Select Cabin Environmental Scenario</h2>
+            <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.85rem", letterSpacing: "0.1em", fontWeight: 700 }}>DETERMINISTIC CABIN SIMULATION</span>
+            <h2 style={{ fontSize: "1.35rem", color: "#ffffff", fontWeight: 700, margin: "4px 0" }}>Select Cabin Environmental Scenario</h2>
           </div>
-          <span className="tag">SIMULATED DEMO</span>
+          <span className="tag" style={{ fontSize: "0.78rem", padding: "5px 12px", borderRadius: "6px", background: "rgba(0, 240, 255, 0.12)", border: "1px solid rgba(0, 240, 255, 0.35)", color: "#00f0ff", fontWeight: 700 }}>SIMULATED DEMO</span>
         </div>
 
-        <div className="scenario-buttons-row">
+        <div className="scenario-buttons-row" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
           <button
             className={`button ${scenario === "NORMAL" ? "primary" : "outline"}`}
             onClick={() => handleScenarioChange("NORMAL")}
@@ -233,11 +236,12 @@ export default function CabinEnvironmentSubpage({ onBack }: CabinEnvironmentSubp
 
         <div style={{ width: "100%", height: 250 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={readings} margin={{ top: 10, right: 15, left: -10, bottom: 0 }}>
+            <LineChart data={readings} margin={{ top: 10, right: 15, left: 10, bottom: 0 }}>
               <XAxis dataKey="timeStr" stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} />
               <YAxis
                 stroke="#4b6171"
                 tick={{ fill: "#82949e", fontSize: 11 }}
+                width={42}
                 domain={
                   activeMetric === "co2"
                     ? [2000, 5000]

@@ -628,7 +628,7 @@ export default function NasaSourcesPage({ onBack, onEnterApp }: Props) {
         <footer className="nasa-disclaimer-box">
           <p>
             &ldquo;ASTRA is an independent educational prototype inspired by publicly available NASA research.
-            Simulated astronaut health readings are not real NASA crew telemetry. Research references do not imply NASA endorsement,
+            Simulated astronaut health data is not real NASA crew telemetry. Research references do not imply NASA endorsement,
             certification, or clinical validation.&rdquo;
           </p>
         </footer>

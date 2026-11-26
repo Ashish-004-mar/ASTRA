@@ -187,7 +187,7 @@ export const VITAL_GUIDES: Record<VitalType, VitalTutorialGuide> = {
     ],
     limitations: [
       "Webcams and standard computer cameras CANNOT reliably or clinically measure SpO₂.",
-      "Hypothermia, peripheral vasoconstriction, or carbon monoxide poisoning cause false normal or error readings.",
+      "Hypothermia, peripheral vasoconstriction, or carbon monoxide poisoning cause false normal or error measurements.",
     ],
     safetyCaveats: [
       "If SpO₂ drops below 90%, immediately verify cabin atmosphere PO₂ and administer emergency oxygen if authorized.",
@@ -236,7 +236,7 @@ export const VITAL_GUIDES: Record<VitalType, VitalTutorialGuide> = {
       "Record reading and note site (tympanic, temporal, or oral).",
     ],
     limitations: [
-      "Sweating or direct airflow from cabin environmental control ventilation can depress forehead surface readings.",
+      "Sweating or direct airflow from cabin environmental control ventilation can depress forehead surface measurements.",
       "Spaceflight-associated microgravity core temp is often elevated 1°C due to impaired convective heat dissipation.",
     ],
     safetyCaveats: [
@@ -643,7 +643,7 @@ export const DEFAULT_CREW_ROLES: CrewMemberRole[] = [
     roleId: "observations_scribe",
     title: "Observations & Scribe Recorder",
     assignedMember: "Mission Specialist (MS)",
-    description: "Documents chronological event timestamps, vital readings, equipment deployments, and patient status updates.",
+    description: "Documents chronological event timestamps, vital measurements, equipment deployments, and patient status updates.",
     checklist: [
       { id: "os-1", text: "Record exact time of collapse / emergency onset in MissionCare Timeline", done: true, timestamp: "00:01" },
       { id: "os-2", text: "Log serial vitals (Heart rate, SpO2, blood pressure) with source labels", done: false },

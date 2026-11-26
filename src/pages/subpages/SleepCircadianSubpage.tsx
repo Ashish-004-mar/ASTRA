@@ -58,43 +58,24 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
     <div className="subpage-container">
       {/* Subpage Breadcrumb & Header */}
       <div className="subpage-header">
-        <button className="button outline back-button" onClick={onBack} aria-label="Go back">
-          <ArrowLeft size={16} /> BACK TO MY HEALTH
+        <button className="back-btn" onClick={onBack} aria-label="Go back to Health">
+          <ArrowLeft size={16} /> Back to Health
         </button>
         <div className="subpage-title-box">
           <div className="eyebrow">
-            MY HEALTH <span>/</span> SLEEP & CIRCADIAN RHYTHM
+            HEALTH <span>/</span> SLEEP
           </div>
-          <h1>SLEEP & CIRCADIAN RHYTHM MONITOR</h1>
+          <h1>Sleep</h1>
           <p className="subpage-subtitle">
-            Rest architecture, orbital day/night synchronization, and fatigue mitigation.
+            Track your sleep and see how it changes.
           </p>
         </div>
       </div>
 
-      {/* NASA Research Context Box */}
-      <section className="panel research-context-panel">
-        <div className="context-head">
-          <Info size={16} className="accent-cyan" />
-          <strong>NASA HUMAN RESEARCH PROGRAM (HRP) CONTEXT</strong>
-        </div>
-        <p>
-          The International Space Station orbits Earth approximately every 90 minutes, exposing crew to 16 sunrises and sunsets every 24 hours. Without natural 24-hour solar cues, astronauts experience disrupted circadian alignment, delayed sleep onset, and shortened slow-wave sleep. Controlled sleep schedules and dynamic blue-enriched lighting protocols are operational countermeasures.
-        </p>
-        <a
-          href="https://www.nasa.gov/hrp/hazards/isolation-and-confinement/"
-          target="_blank"
-          rel="noreferrer"
-          className="research-link"
-        >
-          NASA HRP Sleep & Circadian Reference ↗
-        </a>
-      </section>
-
       {/* Sleep Overview Metrics Cards */}
-      <div className="metrics-summary-row">
+      <div className="metrics-summary-row" style={{ marginTop: "8px" }}>
         <div className="metric-box">
-          <span className="metric-label">LAST RECORDED SLEEP</span>
+          <span className="metric-label">Last Sleep</span>
           <div className="metric-value-row">
             <span className="big-val">
               {Math.floor(currentSleep)}h {Math.round((currentSleep % 1) * 60)}m
@@ -104,7 +85,7 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
         </div>
 
         <div className="metric-box">
-          <span className="metric-label">PERSONAL BASELINE</span>
+          <span className="metric-label">Your Usual Sleep</span>
           <div className="metric-value-row">
             <span className="big-val">{baselineSleep}</span>
             <span className="unit">hours</span>
@@ -113,18 +94,18 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
         </div>
 
         <div className={`metric-box ${isBelow ? "warning-box" : ""}`}>
-          <span className="metric-label">BASELINE DIFFERENCE</span>
+          <span className="metric-label">Difference</span>
           <div className="metric-value-row">
             <span className="big-val">{diffHours > 0 ? `+${diffHours}` : `${diffHours}`}</span>
             <span className="unit">hours</span>
           </div>
           <small className="metric-meta">
-            {isBelow ? "Below baseline pattern" : "Within nominal pattern"}
+            {isBelow ? "Below baseline pattern" : "Within normal pattern"}
           </small>
         </div>
 
         <div className="metric-box">
-          <span className="metric-label">CIRCADIAN LIGHTING PHASE</span>
+          <span className="metric-label">Current Light Schedule</span>
           <div className="metric-value-row">
             <span className="big-val">
               {mission.hour >= 21 || mission.hour < 6 ? "MELATONIC / WARM" : "HIGH-CRI BLUE"}
@@ -135,18 +116,18 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
       </div>
 
       {/* Action Buttons to toggle view */}
-      <div className="subpage-action-pills">
+      <div className="subpage-action-pills" style={{ marginTop: "18px", marginBottom: "18px" }}>
         <button
           className={`button ${activeTab === "trend" ? "primary" : "outline"}`}
           onClick={() => setActiveTab("trend")}
         >
-          VIEW SLEEP TREND
+          View Sleep Trend
         </button>
         <button
           className={`button ${activeTab === "circadian" ? "primary" : "outline"}`}
           onClick={() => setActiveTab("circadian")}
         >
-          VIEW CIRCADIAN TIMELINE
+          View Sleep Schedule
         </button>
       </div>
 
@@ -173,7 +154,7 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
 
           <div style={{ width: "100%", height: 260 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData} margin={{ top: 10, right: 15, left: -20, bottom: 0 }}>
+              <AreaChart data={chartData} margin={{ top: 10, right: 15, left: 5, bottom: 0 }}>
                 <defs>
                   <linearGradient id="sleepGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#818cf8" stopOpacity={0.4} />
@@ -181,7 +162,7 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
                   </linearGradient>
                 </defs>
                 <XAxis dataKey="name" stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} />
-                <YAxis stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} domain={[4, 10]} />
+                <YAxis stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} width={36} domain={[4, 10]} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "rgba(8, 23, 38, 0.95)",
@@ -221,61 +202,82 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
 
       {/* Tab: Circadian Timeline Visualization */}
       {activeTab === "circadian" && (
-        <section className="panel circadian-viz-panel">
-          <div className="panel-heading">
+        <section className="panel circadian-viz-panel" style={{ padding: "24px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.85)", border: "1px solid rgba(0, 240, 255, 0.25)" }}>
+          <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
             <div>
-              <span className="eyebrow">ASTRONOMICAL & SCHEDULED TIMING</span>
-              <h2>Simulated 24-Hour Earth Orbit Circadian Cycle</h2>
+              <span className="eyebrow" style={{ color: "#00f0ff" }}>ASTRONOMICAL &amp; SCHEDULED TIMING</span>
+              <h2 style={{ fontSize: "1.35rem", color: "#ffffff", margin: "4px 0 0 0" }}>Simulated 24-Hour Earth Orbit Circadian Cycle</h2>
             </div>
-            <span className="tag">
-              <Orbit size={13} /> 16 SUNRISES / 24H
-            </span>
-          </div>
-
-          <div className="orbit-circadian-graphic">
-            <div className="earth-orbit-circle">
-              <div className="orbit-sun-glow" />
-              <div className="orbit-iss-marker" style={{ transform: `rotate(${orbitProgress * 360}deg)` }}>
-                <span className="iss-dot" />
-                <small className="iss-label">ISS / ASTRA</small>
-              </div>
-            </div>
-
-            <div className="circadian-schedule-details">
-              <h3>Current Circadian Phase: {String(mission.hour % 24).padStart(2, "0")}:00 Virtual UTC</h3>
-              <div className="phase-block">
-                <strong>06:00 - 08:00 UTC · Morning Crew Wake & Photopic Lighting</strong>
-                <p>High intensity 480nm blue-enriched lighting suppress melatonin and reinforces alertness.</p>
-              </div>
-              <div className="phase-block">
-                <strong>08:00 - 19:00 UTC · Mission Work, Science & 2h Exercise Session</strong>
-                <p>Operational workload period with scheduled resistive and aerobic countermeasures.</p>
-              </div>
-              <div className="phase-block">
-                <strong>19:00 - 21:30 UTC · Evening Wind-Down & Melatonin Preservation</strong>
-                <p>Low-irradiance warm light (2700K) to facilitate natural sleep preparation.</p>
-              </div>
-              <div className="phase-block">
-                <strong>21:30 - 06:00 UTC · Protected Sleep Rest Period (8.5 Hours)</strong>
-                <p>Bunk darkness, sound mitigation earplugs, and carbon dioxide monitoring.</p>
-              </div>
+            <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+              <span className="tag" style={{ background: "rgba(0, 240, 255, 0.12)", color: "#00f0ff", border: "1px solid rgba(0, 240, 255, 0.35)", padding: "6px 12px", fontSize: "0.82rem", fontWeight: 700 }}>
+                <Orbit size={14} style={{ marginRight: "4px" }} /> 16 SUNRISES / 24H
+              </span>
+              <span className="tag" style={{ background: "rgba(16, 185, 129, 0.12)", color: "#10b981", border: "1px solid rgba(16, 185, 129, 0.35)", padding: "6px 12px", fontSize: "0.82rem", fontWeight: 700 }}>
+                ISS / ASTRA
+              </span>
             </div>
           </div>
-          <small className="disclaimer-note">
+
+          <div className="circadian-schedule-details" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div style={{ padding: "12px 16px", borderRadius: "8px", background: "rgba(0, 240, 255, 0.08)", border: "1px solid rgba(0, 240, 255, 0.25)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "0.95rem", color: "#a5f3fc", fontWeight: 600 }}>
+                Current Circadian Phase: <strong style={{ color: "#ffffff" }}>{String(mission.hour % 24).padStart(2, "0")}:00 Virtual UTC</strong>
+              </span>
+              <span style={{ fontSize: "0.82rem", color: "#8da4ae" }}>Orbit cycle: ~90 min per orbit</span>
+            </div>
+
+            <div className="phase-block" style={{ padding: "16px 20px", borderRadius: "10px", background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(56, 189, 248, 0.3)" }}>
+              <strong style={{ display: "block", fontSize: "1rem", color: "#38bdf8", marginBottom: "6px" }}>
+                06:00 - 08:00 UTC · Morning Crew Wake &amp; Photopic Lighting
+              </strong>
+              <p style={{ margin: 0, fontSize: "0.92rem", color: "#c7d8dc", lineHeight: 1.55 }}>
+                High intensity 480nm blue-enriched lighting suppress melatonin and reinforces alertness.
+              </p>
+            </div>
+
+            <div className="phase-block" style={{ padding: "16px 20px", borderRadius: "10px", background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(16, 185, 129, 0.3)" }}>
+              <strong style={{ display: "block", fontSize: "1rem", color: "#34d399", marginBottom: "6px" }}>
+                08:00 - 19:00 UTC · Mission Work, Science &amp; 2h Exercise Session
+              </strong>
+              <p style={{ margin: 0, fontSize: "0.92rem", color: "#c7d8dc", lineHeight: 1.55 }}>
+                Operational workload period with scheduled resistive and aerobic countermeasures.
+              </p>
+            </div>
+
+            <div className="phase-block" style={{ padding: "16px 20px", borderRadius: "10px", background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(251, 191, 36, 0.3)" }}>
+              <strong style={{ display: "block", fontSize: "1rem", color: "#fbbf24", marginBottom: "6px" }}>
+                19:00 - 21:30 UTC · Evening Wind-Down &amp; Melatonin Preservation
+              </strong>
+              <p style={{ margin: 0, fontSize: "0.92rem", color: "#c7d8dc", lineHeight: 1.55 }}>
+                Low-irradiance warm light (2700K) to facilitate natural sleep preparation.
+              </p>
+            </div>
+
+            <div className="phase-block" style={{ padding: "16px 20px", borderRadius: "10px", background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(167, 139, 250, 0.3)" }}>
+              <strong style={{ display: "block", fontSize: "1rem", color: "#a78bfa", marginBottom: "6px" }}>
+                21:30 - 06:00 UTC · Protected Sleep Rest Period (8.5 Hours)
+              </strong>
+              <p style={{ margin: 0, fontSize: "0.92rem", color: "#c7d8dc", lineHeight: 1.55 }}>
+                Bunk darkness, sound mitigation earplugs, and carbon dioxide monitoring.
+              </p>
+            </div>
+          </div>
+
+          <p className="disclaimer-note" style={{ marginTop: "18px", color: "#94a3b8", fontSize: "0.85rem", lineHeight: 1.55, margin: "18px 0 0 0" }}>
             Accelerated orbital illustration is an educational visualization of ISS lighting cycles, not a prescription of individual sleep.
-          </small>
+          </p>
         </section>
       )}
 
       {/* Transparent Explainable Rules Section */}
-      <section className="panel text-panel">
+      <section className="panel text-panel" style={{ marginTop: "24px" }}>
         <div className="eyebrow">TRANSPARENT DETECTION LOGIC</div>
-        <h2>What Changed & Recommended Countermeasure</h2>
+        <h2>What Changed &amp; Recommended Countermeasure</h2>
         <div className="explain-rule-box">
           <p>
             <strong>Current Status:</strong>{" "}
             <span className={isBelow ? "attention-text" : "nominal-text"}>
-              {isBelow ? "ATTENTION" : "NOMINAL"}
+              {isBelow ? "NEEDS ATTENTION" : "NORMAL"}
             </span>
           </p>
           <p>
@@ -292,6 +294,25 @@ export default function SleepCircadianSubpage({ onBack }: SleepCircadianSubpageP
           </p>
           <small>ASTRA monitoring is an informational prototype. It does not diagnose sleep disorders.</small>
         </div>
+      </section>
+
+      {/* Why Sleep Matters in Space (NASA Research Context) */}
+      <section className="panel research-context-panel" style={{ marginTop: "24px" }}>
+        <div className="context-head">
+          <Info size={16} className="accent-cyan" />
+          <strong>Why Sleep Matters in Space</strong>
+        </div>
+        <p>
+          The International Space Station orbits Earth approximately every 90 minutes, exposing crew to 16 sunrises and sunsets every 24 hours. Without natural 24-hour solar cues, astronauts experience disrupted circadian alignment, delayed sleep onset, and shortened slow-wave sleep. Controlled sleep schedules and dynamic blue-enriched lighting protocols are operational countermeasures.
+        </p>
+        <a
+          href="https://www.nasa.gov/hrp/hazards/isolation-and-confinement/"
+          target="_blank"
+          rel="noreferrer"
+          className="research-link"
+        >
+          NASA HRP Sleep &amp; Circadian Reference ↗
+        </a>
       </section>
     </div>
   );

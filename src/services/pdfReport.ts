@@ -253,14 +253,14 @@ export function generateHealthReportPDF(data: ReportData): jsPDF {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
-  doc.text(data.status, margin + 22, curY + 11.5, { align: "center" });
+  doc.text(data.status === "NOMINAL" ? "NORMAL" : data.status, margin + 22, curY + 11.5, { align: "center" });
 
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
   doc.setFontSize(13);
   doc.setFont("helvetica", "bold");
   doc.text(
     data.status === "NOMINAL"
-      ? "Daily Physiological Status: NOMINAL"
+      ? "Daily Physiological Status: NORMAL"
       : "Daily Physiological Status: ATTENTION REQUIRED",
     margin + 42,
     curY + 12,
@@ -280,7 +280,7 @@ export function generateHealthReportPDF(data: ReportData): jsPDF {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(navy[0], navy[1], navy[2]);
-  doc.text("CORE BIOMETRIC READINGS VS PERSONAL BASELINE", margin, curY);
+  doc.text("CORE BIOMETRIC SIGNALS VS PERSONAL BASELINE", margin, curY);
 
   curY += 4;
 
@@ -322,7 +322,7 @@ export function generateHealthReportPDF(data: ReportData): jsPDF {
       val: `${data.currentReading.hr} BPM`,
       base: `${data.baseline.hr} BPM`,
       diff: `${data.currentReading.hr - data.baseline.hr >= 0 ? "+" : ""}${data.currentReading.hr - data.baseline.hr} BPM (${Math.round(((data.currentReading.hr - data.baseline.hr) / data.baseline.hr) * 100)}%)`,
-      status: data.currentReading.hr > data.baseline.hr * 1.1 ? "ELEVATED" : "NOMINAL",
+      status: data.currentReading.hr > data.baseline.hr * 1.1 ? "ELEVATED" : "NORMAL",
       ok: data.currentReading.hr <= data.baseline.hr * 1.1,
     },
     {
@@ -340,7 +340,7 @@ export function generateHealthReportPDF(data: ReportData): jsPDF {
       val: `${Math.floor(data.currentReading.sleep)}h ${Math.round((data.currentReading.sleep % 1) * 60)}m`,
       base: `${data.baseline.sleep}h`,
       diff: `${Math.round((data.currentReading.sleep - data.baseline.sleep) * 10) / 10}h`,
-      status: data.currentReading.sleep < data.baseline.sleep * 0.8 ? "DEFICIT" : "NOMINAL",
+      status: data.currentReading.sleep < data.baseline.sleep * 0.8 ? "DEFICIT" : "NORMAL",
       ok: data.currentReading.sleep >= data.baseline.sleep * 0.8,
     },
     {
@@ -548,7 +548,7 @@ export function generateHealthReportPDF(data: ReportData): jsPDF {
     data.baseline.hr,
     55,
     95,
-    "Illustrative resting observation trend. Sustained heart rate > 10% above baseline over 3 readings prompts Attention status.",
+    "Illustrative resting observation trend. Sustained heart rate > 10% above baseline over 3 observations prompts Attention status.",
     curY,
   );
   curY += 37;
@@ -777,7 +777,7 @@ export function generateHealthReportPDF(data: ReportData): jsPDF {
     },
     {
       title: "5. Ground Telemetry & Flight Surgeon Review",
-      desc: "If status reflects ATTENTION across consecutive readings, synchronize telemetry log with Flight Medicine console at Mission Control during next high-gain pass.",
+      desc: "If status reflects ATTENTION across consecutive observations, synchronize telemetry log with Flight Medicine console at Mission Control during next high-gain pass.",
     },
   ];
 

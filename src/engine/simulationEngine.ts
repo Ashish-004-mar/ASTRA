@@ -1,15 +1,31 @@
 import { type Mission, type Reading, type Scenario } from "../types";
 export function initialMission(): Mission {
-  const history: Reading[] = Array.from({ length: 721 }, (_, i) => ({
-    hour: i - 720,
-    day: 147 + Math.floor((i - 720) / 24),
-    hr: i === 720 ? 72 : 68 + Math.round(Math.sin(i * 0.47) * 3),
-    spo2: 98,
-    sleep: 7.4,
-    stress: 25,
-    activity: 85,
-    resting: true,
-  }));
+  const history: Reading[] = Array.from({ length: 721 }, (_, i) => {
+    // 24-hour diurnal physiological circadian rhythm with natural daily drift
+    // Avoids 13-point repeating sine wave and avoids sudden right-edge spike at i = 720
+    const tod = ((i + 14) % 24 + 24) % 24;
+    const circadianPhase = ((tod - 8) / 24) * 2 * Math.PI;
+    const dayNum = Math.floor(i / 24);
+    const dayDrift = Math.sin(dayNum * 0.41) * 0.6 + Math.cos(dayNum * 0.17) * 0.4;
+    const micro = Math.sin(i * 0.26) * 0.4;
+    let hrVal = 68 + Math.sin(circadianPhase) * 3.2 + dayDrift + micro;
+    if (i >= 715) {
+      const blend = (i - 715) / 5;
+      hrVal = hrVal * (1 - blend) + 72 * blend;
+    }
+    const hr = i === 720 ? 72 : Math.round(hrVal);
+
+    return {
+      hour: i - 720,
+      day: 147 + Math.floor((i - 720) / 24),
+      hr,
+      spo2: 98,
+      sleep: 7.4,
+      stress: 25,
+      activity: 85,
+      resting: true,
+    };
+  });
   return {
     hour: 0,
     day: 147,

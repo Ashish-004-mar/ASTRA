@@ -232,7 +232,7 @@ export default function CrewHarmonySection() {
   return (
     <div className="crew-harmony-container">
       {/* Sub-navigation tabs */}
-      <div className="harmony-tabs-bar">
+      <div className="harmony-tabs-bar" style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px", borderBottom: "1px solid rgba(151, 189, 196, 0.18)", paddingBottom: "12px" }}>
         <button
           type="button"
           className={`harmony-tab-btn ${harmonyTab === "practice" ? "active" : ""}`}
@@ -267,59 +267,95 @@ export default function CrewHarmonySection() {
           TAB 1: COMMUNICATION PRACTICE SCENARIOS
           ======================================================== */}
       {harmonyTab === "practice" && (
-        <div className="harmony-card practice-card">
-          <div className="practice-header">
-            <div>
-              <span className="eyebrow">NASA RISK OF INADEQUATE TEAMWORK</span>
-              <h2>Spaceflight Interpersonal Communication Practice</h2>
+        <div className="harmony-card practice-card" style={{ padding: "26px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)" }}>
+          <div className="practice-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "22px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.88rem", letterSpacing: "0.1em", fontWeight: 700, textTransform: "uppercase", display: "inline-block" }}>NASA RISK OF INADEQUATE TEAMWORK</span>
+              <h2 style={{ fontSize: "1.5rem", color: "#ffffff", fontWeight: 700, margin: "6px 0 10px 0", letterSpacing: "0.04em" }}>Spaceflight Interpersonal Communication Practice</h2>
             </div>
-            <span className="tag">SCENARIO {activeScenarioIdx + 1} OF {scenarios.length}</span>
+            <span className="tag" style={{ display: "inline-flex", alignItems: "center", padding: "6px 14px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.08em", background: "rgba(0, 240, 255, 0.15)", border: "1px solid rgba(0, 240, 255, 0.35)", color: "#00f0ff" }}>SCENARIO {activeScenarioIdx + 1} OF {scenarios.length}</span>
           </div>
 
-          <div className="scenario-selector-row">
+          <div className="scenario-selector-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "14px", margin: "18px 0 24px 0", width: "100%" }}>
             {scenarios.map((sc, i) => (
               <button
                 key={sc.id}
                 type="button"
                 className={`scenario-pill-btn ${activeScenarioIdx === i ? "active" : ""}`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  padding: "14px 18px",
+                  borderRadius: "10px",
+                  border: activeScenarioIdx === i ? "1px solid #00f0ff" : "1px solid rgba(151, 189, 196, 0.25)",
+                  background: activeScenarioIdx === i ? "rgba(0, 240, 255, 0.22)" : "rgba(14, 28, 38, 0.85)",
+                  color: activeScenarioIdx === i ? "#ffffff" : "#cbd5e1",
+                  fontSize: "0.92rem",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                  textAlign: "left",
+                  whiteSpace: "normal",
+                  wordBreak: "break-word",
+                  lineHeight: 1.45,
+                  minHeight: "56px",
+                  width: "100%",
+                  boxSizing: "border-box",
+                }}
                 onClick={() => {
                   setActiveScenarioIdx(i);
                   setSelectedChoiceId(null);
                 }}
               >
-                {i + 1}. {sc.title}
+                <span style={{ minWidth: "26px", height: "26px", borderRadius: "50%", background: activeScenarioIdx === i ? "#00f0ff" : "rgba(0, 240, 255, 0.18)", color: activeScenarioIdx === i ? "#07121c" : "#00f0ff", fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", flexShrink: 0 }}>
+                  {i + 1}
+                </span>
+                <span style={{ flex: 1, minWidth: 0, letterSpacing: "0.02em", whiteSpace: "normal", wordBreak: "break-word" }}>{sc.title}</span>
               </button>
             ))}
           </div>
 
           <div className="scenario-body">
-            <h3>{scenarios[activeScenarioIdx].title}</h3>
-            <div className="scenario-context-box">
-              <Info size={16} className="context-icon" />
-              <p>{scenarios[activeScenarioIdx].context}</p>
+            <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#ffffff", letterSpacing: "0.03em", margin: "14px 0" }}>{scenarios[activeScenarioIdx].title}</h3>
+            <div className="scenario-context-box" style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "18px 22px", borderRadius: "10px", background: "rgba(10, 26, 40, 0.94)", border: "1px solid rgba(0, 240, 255, 0.35)", margin: "16px 0 22px 0" }}>
+              <Info size={18} className="context-icon" style={{ color: "#00f0ff", flexShrink: 0, marginTop: "2px" }} />
+              <p style={{ margin: 0, fontSize: "0.96rem", color: "#e2f4f8", lineHeight: 1.6, letterSpacing: "0.02em" }}>{scenarios[activeScenarioIdx].context}</p>
             </div>
 
             <div className="choices-section">
-              <h4>Choose the most constructive response:</h4>
-              <div className="choices-list">
+              <h4 style={{ fontSize: "1.05rem", color: "#ffffff", fontWeight: 700, letterSpacing: "0.02em", marginBottom: "12px" }}>Choose the most constructive response:</h4>
+              <div className="choices-list" style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "16px 0" }}>
                 {scenarios[activeScenarioIdx].choices.map((ch) => (
                   <button
                     key={ch.id}
                     type="button"
                     className={`choice-card ${selectedChoiceId === ch.id ? "selected" : ""}`}
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "14px",
+                      padding: "16px 20px",
+                      borderRadius: "12px",
+                      background: selectedChoiceId === ch.id ? "rgba(0, 240, 255, 0.16)" : "rgba(14, 28, 38, 0.88)",
+                      border: selectedChoiceId === ch.id ? "1px solid #00f0ff" : "1px solid rgba(151, 189, 196, 0.25)",
+                      textAlign: "left",
+                      cursor: "pointer",
+                      transition: "all 0.2s"
+                    }}
                     onClick={() => setSelectedChoiceId(ch.id)}
                   >
-                    <span className="choice-marker">
+                    <span className="choice-marker" style={{ fontSize: "1.1rem", color: "#00f0ff", flexShrink: 0, marginTop: "1px" }}>
                       {selectedChoiceId === ch.id ? "●" : "○"}
                     </span>
-                    <p className="choice-text">{ch.text}</p>
+                    <p className="choice-text" style={{ fontSize: "0.94rem", color: "#e2f4f8", lineHeight: 1.55, margin: 0 }}>{ch.text}</p>
                   </button>
                 ))}
               </div>
             </div>
 
             {selectedChoiceId && (
-              <div className="feedback-result-box">
+              <div className="feedback-result-box" style={{ marginTop: "22px", padding: "20px 22px", borderRadius: "12px", background: "rgba(10, 24, 34, 0.9)", border: "1px solid rgba(151, 189, 196, 0.3)" }}>
                 {(() => {
                   const ch = scenarios[activeScenarioIdx].choices.find(
                     (c) => c.id === selectedChoiceId,
@@ -353,81 +389,86 @@ export default function CrewHarmonySection() {
           TAB 2: MISSION DEBRIEF PROTOCOL
           ======================================================== */}
       {harmonyTab === "debrief" && (
-        <div className="harmony-card debrief-card">
-          <div className="debrief-header">
-            <div>
-              <span className="eyebrow">STRUCTURED OPERATIONAL REVIEW</span>
-              <h2>4-Step Mission Shift Debrief</h2>
+        <div className="harmony-card debrief-card" style={{ padding: "26px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)" }}>
+          <div className="debrief-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "20px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.88rem", letterSpacing: "0.1em", fontWeight: 700, textTransform: "uppercase", display: "inline-block" }}>STRUCTURED OPERATIONAL REVIEW</span>
+              <h2 style={{ fontSize: "1.5rem", color: "#ffffff", fontWeight: 700, margin: "6px 0 10px 0", letterSpacing: "0.04em" }}>4-Step Mission Shift Debrief</h2>
             </div>
-            <span className="tag">STORED 100% LOCALLY</span>
+            <span className="tag" style={{ display: "inline-flex", alignItems: "center", padding: "6px 14px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.08em", background: "rgba(0, 240, 255, 0.15)", border: "1px solid rgba(0, 240, 255, 0.35)", color: "#00f0ff" }}>STORED 100% LOCALLY</span>
           </div>
 
-          <p className="debrief-intro">
+          <p className="debrief-intro" style={{ fontSize: "0.98rem", color: "#cbd5e1", lineHeight: 1.6, letterSpacing: "0.02em", margin: "16px 0 24px 0" }}>
             NASA Human Research Program studies indicate structured post-shift debriefs prevent small frustrations from compounding into systemic team breakdowns.
           </p>
 
           <div className="debrief-form">
-            <div className="form-row">
-              <label>
+            <div className="form-row" style={{ background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(151, 189, 196, 0.25)", borderRadius: "10px", padding: "16px 20px", margin: "18px 0 24px 0" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap", fontSize: "0.95rem", fontWeight: 600, color: "#ffffff", letterSpacing: "0.02em" }}>
                 <span>Mission Shift Context:</span>
                 <input
                   type="text"
                   value={debriefShift}
                   onChange={(e) => setDebriefShift(e.target.value)}
                   className="debrief-input"
+                  style={{ minHeight: "42px", padding: "8px 14px", borderRadius: "8px", background: "rgba(7, 18, 28, 0.85)", border: "1px solid rgba(151, 189, 196, 0.3)", color: "#ffffff", fontSize: "0.95rem", letterSpacing: "0.02em", flex: 1, minWidth: "220px" }}
                 />
               </label>
             </div>
 
-            <div className="debrief-grid">
-              <div className="debrief-col">
-                <label>
-                  <strong>1. What went well today?</strong>
+            <div className="debrief-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "22px", margin: "24px 0" }}>
+              <div className="debrief-col" style={{ background: "rgba(14, 28, 38, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", borderRadius: "12px", padding: "20px 22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <label style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <strong style={{ fontSize: "1.05rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.02em" }}>1. What went well today?</strong>
                   <textarea
-                    rows={3}
+                    rows={4}
                     value={wentWell}
                     onChange={(e) => setWentWell(e.target.value)}
                     placeholder="Milestones achieved, smooth teamwork, successful checklist execution..."
                     className="debrief-textarea"
+                    style={{ width: "100%", minHeight: "115px", borderRadius: "8px", padding: "12px 14px", background: "rgba(7, 18, 28, 0.9)", border: "1px solid rgba(151, 189, 196, 0.3)", color: "#ffffff", fontSize: "0.95rem", lineHeight: 1.55, letterSpacing: "0.02em" }}
                   />
                 </label>
               </div>
 
-              <div className="debrief-col">
-                <label>
-                  <strong>2. What was difficult or strained?</strong>
+              <div className="debrief-col" style={{ background: "rgba(14, 28, 38, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", borderRadius: "12px", padding: "20px 22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <label style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <strong style={{ fontSize: "1.05rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.02em" }}>2. What was difficult or strained?</strong>
                   <textarea
-                    rows={3}
+                    rows={4}
                     value={difficulties}
                     onChange={(e) => setDifficulties(e.target.value)}
                     placeholder="Procedure bottlenecks, hardware delays, communication friction..."
                     className="debrief-textarea"
+                    style={{ width: "100%", minHeight: "115px", borderRadius: "8px", padding: "12px 14px", background: "rgba(7, 18, 28, 0.9)", border: "1px solid rgba(151, 189, 196, 0.3)", color: "#ffffff", fontSize: "0.95rem", lineHeight: 1.55, letterSpacing: "0.02em" }}
                   />
                 </label>
               </div>
 
-              <div className="debrief-col">
-                <label>
-                  <strong>3. What needs clarification?</strong>
+              <div className="debrief-col" style={{ background: "rgba(14, 28, 38, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", borderRadius: "12px", padding: "20px 22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <label style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <strong style={{ fontSize: "1.05rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.02em" }}>3. What needs clarification?</strong>
                   <textarea
-                    rows={3}
+                    rows={4}
                     value={needsClarification}
                     onChange={(e) => setNeedsClarification(e.target.value)}
                     placeholder="Ambiguous flight director directives, timeline adjustments..."
                     className="debrief-textarea"
+                    style={{ width: "100%", minHeight: "115px", borderRadius: "8px", padding: "12px 14px", background: "rgba(7, 18, 28, 0.9)", border: "1px solid rgba(151, 189, 196, 0.3)", color: "#ffffff", fontSize: "0.95rem", lineHeight: 1.55, letterSpacing: "0.02em" }}
                   />
                 </label>
               </div>
 
-              <div className="debrief-col">
-                <label>
-                  <strong>4. What can we improve next shift?</strong>
+              <div className="debrief-col" style={{ background: "rgba(14, 28, 38, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", borderRadius: "12px", padding: "20px 22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <label style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <strong style={{ fontSize: "1.05rem", fontWeight: 700, color: "#00f0ff", letterSpacing: "0.02em" }}>4. What can we improve next shift?</strong>
                   <textarea
-                    rows={3}
+                    rows={4}
                     value={nextSteps}
                     onChange={(e) => setNextSteps(e.target.value)}
                     placeholder="Concrete adjustments, chore rotation, quiet hours alignment..."
                     className="debrief-textarea"
+                    style={{ width: "100%", minHeight: "115px", borderRadius: "8px", padding: "12px 14px", background: "rgba(7, 18, 28, 0.9)", border: "1px solid rgba(151, 189, 196, 0.3)", color: "#ffffff", fontSize: "0.95rem", lineHeight: 1.55, letterSpacing: "0.02em" }}
                   />
                 </label>
               </div>
@@ -484,16 +525,16 @@ export default function CrewHarmonySection() {
           TAB 3: CONFLICT RESOLUTION GUIDE
           ======================================================== */}
       {harmonyTab === "guide" && (
-        <div className="harmony-card guide-card">
-          <div className="guide-header">
-            <div>
-              <span className="eyebrow">AEROSPACE HUMAN FACTORS</span>
-              <h2>6-Step Spaceflight Conflict Resolution Protocol</h2>
+        <div className="harmony-card guide-card" style={{ padding: "26px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)" }}>
+          <div className="guide-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "22px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.88rem", letterSpacing: "0.1em", fontWeight: 700, textTransform: "uppercase", display: "inline-block" }}>AEROSPACE HUMAN FACTORS</span>
+              <h2 style={{ fontSize: "1.5rem", color: "#ffffff", fontWeight: 700, margin: "6px 0 10px 0", letterSpacing: "0.04em" }}>6-Step Spaceflight Conflict Resolution Protocol</h2>
             </div>
-            <span className="tag">FLIGHT MEDICINE PROTOCOL</span>
+            <span className="tag" style={{ display: "inline-flex", alignItems: "center", padding: "6px 14px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.08em", background: "rgba(0, 240, 255, 0.15)", border: "1px solid rgba(0, 240, 255, 0.35)", color: "#00f0ff" }}>FLIGHT MEDICINE PROTOCOL</span>
           </div>
 
-          <div className="guide-steps-grid">
+          <div className="guide-steps-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px", marginTop: "18px" }}>
             {[
               {
                 step: 1,
@@ -526,10 +567,16 @@ export default function CrewHarmonySection() {
                 desc: "Take 60 seconds at tomorrow’s mess to verify the adjustment worked without lingering friction.",
               },
             ].map((g) => (
-              <div key={g.step} className="guide-step-card">
-                <span className="step-badge">STEP {g.step}</span>
-                <h3>{g.title}</h3>
-                <p>{g.desc}</p>
+              <div key={g.step} className="guide-step-card" style={{ padding: "20px 22px", borderRadius: "12px", background: "rgba(14, 28, 38, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", display: "flex", flexDirection: "column", gap: "10px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span className="step-badge" style={{ fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.06em", color: "#00f0ff", background: "rgba(0, 240, 255, 0.15)", border: "1px solid rgba(0, 240, 255, 0.3)", padding: "4px 8px", borderRadius: "6px", flexShrink: 0 }}>
+                    STEP {g.step}
+                  </span>
+                  <h3 style={{ fontSize: "1.08rem", fontWeight: 700, color: "#ffffff", letterSpacing: "0.02em", margin: 0 }}>
+                    {g.title}
+                  </h3>
+                </div>
+                <p style={{ fontSize: "0.92rem", color: "#cbd5e1", lineHeight: 1.6, letterSpacing: "0.02em", margin: 0 }}>{g.desc}</p>
               </div>
             ))}
           </div>
@@ -540,22 +587,22 @@ export default function CrewHarmonySection() {
           TAB 4: DEMONSTRATION TEAM COORDINATION TASKS
           ======================================================== */}
       {harmonyTab === "tasks" && (
-        <div className="harmony-card tasks-card">
-          <div className="tasks-header">
-            <div>
-              <span className="eyebrow">DEMONSTRATION INTERFACE</span>
-              <h2>Collaborative Task Coordination Board</h2>
+        <div className="harmony-card tasks-card" style={{ padding: "26px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)" }}>
+          <div className="tasks-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "20px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.88rem", letterSpacing: "0.1em", fontWeight: 700, textTransform: "uppercase", display: "inline-block" }}>DEMONSTRATION INTERFACE</span>
+              <h2 style={{ fontSize: "1.5rem", color: "#ffffff", fontWeight: 700, margin: "6px 0 10px 0", letterSpacing: "0.04em" }}>Collaborative Task Coordination Board</h2>
             </div>
-            <span className="tag">SIMULATED DEMO</span>
+            <span className="tag" style={{ display: "inline-flex", alignItems: "center", padding: "6px 14px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.08em", background: "rgba(0, 240, 255, 0.15)", border: "1px solid rgba(0, 240, 255, 0.35)", color: "#00f0ff" }}>SIMULATED DEMO</span>
           </div>
 
-          <p className="tasks-intro">
+          <p className="tasks-intro" style={{ fontSize: "0.98rem", color: "#cbd5e1", lineHeight: 1.6, letterSpacing: "0.02em", margin: "16px 0 24px 0" }}>
             Demonstration of collaborative mission task checklists. Notice: Real multiuser synchronization requires an active connected network backend. Individual mental check-ins are strictly isolated and never shown on task boards.
           </p>
 
-          <div className="tasks-list">
+          <div className="tasks-list" style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "18px" }}>
             {tasks.map((task) => (
-              <div key={task.id} className={`task-row ${task.completed ? "task-done" : ""}`}>
+              <div key={task.id} className={`task-row ${task.completed ? "task-done" : ""}`} style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "14px 18px", borderRadius: "10px", background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
                 <input
                   type="checkbox"
                   checked={task.completed}
@@ -563,17 +610,17 @@ export default function CrewHarmonySection() {
                   className="task-check"
                 />
                 <div className="task-content">
-                  <div className="task-title-row">
-                    <strong>{task.title}</strong>
-                    <span className={`priority-tag p-${task.priority}`}>
+                  <div className="task-title-row" style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap", marginBottom: "8px" }}>
+                    <strong style={{ fontSize: "1.05rem", fontWeight: 700, color: "#ffffff", letterSpacing: "0.02em" }}>{task.title}</strong>
+                    <span className={`priority-tag p-${task.priority}`} style={{ padding: "4px 10px", borderRadius: "6px", fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.08em" }}>
                       {task.priority.toUpperCase()}
                     </span>
-                    {task.role && <span className="role-tag">{task.role}</span>}
+                    {task.role && <span className="role-tag" style={{ padding: "4px 10px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 600, letterSpacing: "0.04em", background: "rgba(56, 189, 248, 0.15)", border: "1px solid rgba(56, 189, 248, 0.3)", color: "#38bdf8" }}>{task.role}</span>}
                   </div>
                   {task.subtasks && (
-                    <div className="subtasks-chips">
+                    <div className="subtasks-chips" style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "8px" }}>
                       {task.subtasks.map((st) => (
-                        <span key={st.id} className={`subtask-chip ${st.done ? "done" : ""}`}>
+                        <span key={st.id} className={`subtask-chip ${st.done ? "done" : ""}`} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "6px 12px", borderRadius: "6px", fontSize: "0.85rem", letterSpacing: "0.02em", background: "rgba(10, 24, 38, 0.7)", border: "1px solid rgba(151, 189, 196, 0.2)", color: "#cbd5e1" }}>
                           {st.done ? "✓" : "○"} {st.text}
                         </span>
                       ))}

@@ -56,7 +56,7 @@ export const NASA_SOURCES_DATA: NasaSource[] = [
       documentationUrl: "https://api.nasa.gov/",
     },
     limitations:
-      "Public solar event notices provide general space environmental context and do NOT represent an astronaut's individual absorbed tissue radiation dose. Dosimeter readings inside the habitat remain simulated.",
+      "Public solar event notices provide general space environmental context and do NOT represent an astronaut's individual absorbed tissue radiation dose. Dosimeter telemetry inside the habitat remains simulated.",
     keyTopics: [
       "Solar Flares",
       "Coronal Mass Ejections",

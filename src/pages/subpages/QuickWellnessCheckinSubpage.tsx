@@ -425,7 +425,7 @@ export default function QuickWellnessCheckinSubpage({ onBack }: QuickWellnessChe
                         : "#f59e0b",
                 }}
               >
-                {stats.latestStatus}
+                {stats.latestStatus === "NOMINAL" ? "NORMAL" : stats.latestStatus}
               </div>
               <span className="stat-sub">Mission Day {mission.day ?? 147} Telemetry</span>
             </div>

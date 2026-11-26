@@ -12,7 +12,7 @@ export const stressRecoveryEntries: KnowledgeEntry[] = [
     isDynamic: true,
     answerEn: (ctx) => {
       const diff = ctx.stress - ctx.baselineStress;
-      const tier = ctx.stress < 40 ? "LOW / NOMINAL" : ctx.stress < 65 ? "MODERATE / ADAPTIVE" : "ELEVATED / STRAIN";
+      const tier = ctx.stress < 40 ? "LOW / NORMAL" : ctx.stress < 65 ? "MODERATE / ADAPTIVE" : "ELEVATED / STRAIN";
       return `Your current stress score is registered at ${ctx.stress} out of 100 (${tier}). Your personal baseline is ${ctx.baselineStress} (${diff >= 0 ? "+" : ""}${diff} variance). Physiological recovery is ${ctx.stress < 50 ? "robust with balanced autonomic nervous system tone" : "experiencing sustained allostatic friction; consider a 15-minute mindfulness breathing block"}.`;
     },
     answerHi: (ctx) => {

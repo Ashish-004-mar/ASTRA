@@ -138,16 +138,16 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
     <div className="subpage-container">
       {/* Header */}
       <div className="subpage-header">
-        <button className="button outline back-button" onClick={onBack} aria-label="Go back">
-          <ArrowLeft size={16} /> BACK TO MY HEALTH
+        <button className="back-btn" onClick={onBack} aria-label="Go back to Health">
+          <ArrowLeft size={16} /> Back to Health
         </button>
         <div className="subpage-title-box">
           <div className="eyebrow">
-            MY HEALTH <span>/</span> MUSCLE & EXERCISE TRACKER
+            HEALTH <span>/</span> EXERCISE
           </div>
-          <h1>MUSCLE & EXERCISE COUNTERMEASURES</h1>
+          <h1>Exercise</h1>
           <p className="subpage-subtitle">
-            Counteracting microgravity musculoskeletal deconditioning through targeted exercise.
+            Track your daily exercise and movement.
           </p>
         </div>
       </div>
@@ -163,29 +163,10 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
         </div>
       )}
 
-      {/* NASA Context */}
-      <section className="panel research-context-panel">
-        <div className="context-head">
-          <Info size={16} className="accent-cyan" />
-          <strong>NASA COUNTERMEASURES PROTOCOL CONTEXT</strong>
-        </div>
-        <p>
-          In microgravity, crew members typically spend approximately two hours daily performing resistive (ARED) and cardiovascular (T2 treadmill / CEVIS cycle) exercises. This daily regimen preserves bone mineral density, maintains cardiac volume, and counteracts muscular atrophy. Two hours is an operational reference and may be tailored per crew member.
-        </p>
-        <a
-          href="https://www.nasa.gov/hrp/hazards/gravity-fields/"
-          target="_blank"
-          rel="noreferrer"
-          className="research-link"
-        >
-          NASA HRP Gravity Fields & Bone Loss Research ↗
-        </a>
-      </section>
-
       {/* Overview Metric Row */}
-      <div className="metrics-summary-row">
+      <div className="metrics-summary-row" style={{ marginTop: "8px" }}>
         <div className="metric-box">
-          <span className="metric-label">EXERCISE COMPLETED TODAY</span>
+          <span className="metric-label">Exercise Today</span>
           <div className="metric-value-row">
             <span className="big-val">{todayDuration}</span>
             <span className="unit">minutes</span>
@@ -196,7 +177,7 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
         </div>
 
         <div className="metric-box">
-          <span className="metric-label">SESSIONS LOGGED</span>
+          <span className="metric-label">Completed Sessions</span>
           <div className="metric-value-row">
             <span className="big-val">
               {sessions.filter((s) => s.missionDay === currentDay).length}
@@ -206,7 +187,7 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
         </div>
 
         <div className="metric-box">
-          <span className="metric-label">ESTIMATED ENERGY EXPENDITURE</span>
+          <span className="metric-label">Estimated Calories Used</span>
           <div className="metric-value-row">
             <span className="big-val">{Math.round(todayDuration * 7.5)}</span>
             <span className="unit">kcal</span>
@@ -215,7 +196,7 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
         </div>
 
         <div className="metric-box">
-          <span className="metric-label">COUNTERMEASURE CONSISTENCY</span>
+          <span className="metric-label">Exercise Progress</span>
           <div className="metric-value-row">
             <span className="big-val">{todayDuration >= targetMinutes ? "OPTIMAL" : "ACTIVE"}</span>
           </div>
@@ -224,7 +205,7 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
       </div>
 
       {/* Action Pills */}
-      <div className="subpage-action-pills">
+      <div className="subpage-action-pills" style={{ marginTop: "18px", marginBottom: "18px" }}>
         <button
           className={`button ${activeTab === "timer" ? "primary" : "outline"}`}
           onClick={() => setActiveTab("timer")}
@@ -247,16 +228,16 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
 
       {/* Exercise Timer Panel */}
       {activeTab === "timer" && (
-        <section className="panel exercise-timer-panel">
-          <div className="panel-heading">
-            <div>
-              <span className="eyebrow">LIVE WORKOUT TIMER</span>
-              <h2>Active Exercise Session Counter</h2>
+        <section className="panel exercise-timer-panel" style={{ padding: "26px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.88)", border: "1px solid rgba(151, 189, 196, 0.25)", boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)" }}>
+          <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "22px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.88rem", letterSpacing: "0.1em", fontWeight: 700, textTransform: "uppercase", display: "inline-block" }}>LIVE WORKOUT TIMER</span>
+              <h2 style={{ fontSize: "1.5rem", color: "#ffffff", fontWeight: 700, margin: 0, letterSpacing: "0.02em" }}>Active Exercise Session Counter</h2>
             </div>
             <select
               value={timerType}
               onChange={(e) => setTimerType(e.target.value as ExerciseType)}
-              className="timer-type-select"
+              className="timer-type-select" style={{ minHeight: "44px", padding: "8px 16px", borderRadius: "8px", background: "rgba(7, 18, 28, 0.85)", border: "1px solid rgba(151, 189, 196, 0.3)", color: "#ffffff", fontSize: "0.95rem", letterSpacing: "0.02em" }}
             >
               <option value="Resistance (ARED)">Resistance (ARED)</option>
               <option value="Treadmill (T2)">Treadmill (T2)</option>
@@ -266,12 +247,12 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
             </select>
           </div>
 
-          <div className="timer-display-box">
-            <div className="timer-digits">{formatTime(timerSeconds)}</div>
-            <span className="timer-type-label">{timerType}</span>
+          <div className="timer-display-box" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "12px", margin: "24px 0", padding: "32px 24px", background: "rgba(7, 18, 28, 0.75)", borderRadius: "14px", border: "1px solid rgba(151, 189, 196, 0.25)" }}>
+            <div className="timer-digits" style={{ fontSize: "3.5rem", fontWeight: 800, fontFamily: "monospace", color: "#38bdf8", textShadow: "0 0 20px rgba(14, 165, 233, 0.4)", letterSpacing: "0.05em" }}>{formatTime(timerSeconds)}</div>
+            <span className="timer-type-label" style={{ fontSize: "1rem", color: "#76dfcb", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>{timerType}</span>
           </div>
 
-          <div className="timer-controls-row">
+          <div className="timer-controls-row" style={{ display: "flex", justifyContent: "center", gap: "14px", flexWrap: "wrap", marginTop: "18px" }}>
             {!timerRunning ? (
               <button
                 className="button primary"
@@ -321,9 +302,9 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
 
           <div style={{ width: "100%", height: 240 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={weeklyData} margin={{ top: 10, right: 15, left: -20, bottom: 0 }}>
+              <BarChart data={weeklyData} margin={{ top: 10, right: 15, left: 5, bottom: 0 }}>
                 <XAxis dataKey="day" stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} />
-                <YAxis stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} domain={[0, 150]} />
+                <YAxis stroke="#4b6171" tick={{ fill: "#82949e", fontSize: 11 }} width={36} domain={[0, 150]} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "rgba(8, 23, 38, 0.95)",
@@ -355,31 +336,37 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
       )}
 
       {/* Today's Recorded Sessions */}
-      <section className="panel sessions-list-panel">
-        <div className="panel-heading">
+      <section className="panel sessions-list-panel" style={{ padding: "24px", borderRadius: "14px", marginTop: "24px", background: "rgba(10, 24, 34, 0.85)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+        <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "18px" }}>
           <div>
-            <span className="eyebrow">CHRONOLOGICAL SESSIONS</span>
-            <h2>Today’s Exercise Records (Day {currentDay})</h2>
+            <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.85rem", letterSpacing: "0.08em", fontWeight: 700 }}>
+              TODAY'S ACTIVITY
+            </span>
+            <h2 style={{ fontSize: "1.4rem", color: "#ffffff", margin: "6px 0 0 0", fontWeight: 700 }}>
+              Today's Exercise (Day {currentDay})
+            </h2>
           </div>
-          <span className="tag">
-            <Clock size={12} /> {sessions.length} TOTAL LOGGED
+          <span className="tag" style={{ background: "rgba(0, 240, 255, 0.12)", color: "#00f0ff", border: "1px solid rgba(0, 240, 255, 0.35)", padding: "6px 12px", fontSize: "0.82rem", fontWeight: 700 }}>
+            <Clock size={14} style={{ marginRight: "4px" }} /> {sessions.length} TOTAL LOGGED
           </span>
         </div>
 
-        <div className="exercise-sessions-grid">
+        <div className="exercise-sessions-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px", marginTop: "16px" }}>
           {sessions
             .filter((s) => s.missionDay === currentDay)
             .map((s) => (
-              <div key={s.id} className="session-card">
-                <div className="session-card-head">
-                  <strong>{s.exerciseType}</strong>
-                  <span className="session-duration-tag">{s.durationMinutes} min</span>
+              <div key={s.id} className="session-card" style={{ padding: "16px 18px", borderRadius: "10px", background: "rgba(14, 28, 38, 0.75)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+                <div className="session-card-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                  <strong style={{ fontSize: "1.05rem", color: "#ffffff" }}>{s.exerciseType}</strong>
+                  <span className="session-duration-tag" style={{ background: "rgba(16, 185, 129, 0.15)", color: "#10b981", border: "1px solid rgba(16, 185, 129, 0.35)", padding: "3px 8px", borderRadius: "6px", fontSize: "0.82rem", fontWeight: 700 }}>
+                    {s.durationMinutes} min
+                  </span>
                 </div>
-                <div className="session-meta">
-                  <span>Burn: ~{s.caloriesBurned ?? Math.round(s.durationMinutes * 7.5)} kcal</span>
-                  {s.avgHeartRate && <span>Avg HR: {s.avgHeartRate} BPM</span>}
+                <div className="session-meta" style={{ display: "flex", flexWrap: "wrap", gap: "10px", fontSize: "0.88rem", color: "#94a3b8" }}>
+                  <span>Burn: <strong style={{ color: "#38bdf8" }}>~{s.caloriesBurned ?? Math.round(s.durationMinutes * 7.5)} kcal</strong></span>
+                  {s.avgHeartRate && <span>Avg HR: <strong style={{ color: "#fb7185" }}>{s.avgHeartRate} BPM</strong></span>}
                 </div>
-                {s.notes && <p className="session-notes">"{s.notes}"</p>}
+                {s.notes && <p className="session-notes" style={{ marginTop: "8px", fontSize: "0.86rem", color: "#8da4ae", fontStyle: "italic", margin: "8px 0 0 0" }}>"{s.notes}"</p>}
               </div>
             ))}
         </div>
@@ -390,6 +377,25 @@ export default function ExerciseTrackerSubpage({ onBack }: ExerciseTrackerSubpag
             <strong>Scientific Distinction:</strong> On-device MediaPipe camera tracking provides kinematic visual feedback of visible posture and landmarks. It does NOT clinically measure muscle density, bone mineral loss, or physical fitness.
           </span>
         </div>
+      </section>
+
+      {/* Why Exercise Matters (NASA Research Context) */}
+      <section className="panel research-context-panel" style={{ marginTop: "24px" }}>
+        <div className="context-head">
+          <Info size={16} className="accent-cyan" />
+          <strong>Why Exercise Matters in Space</strong>
+        </div>
+        <p>
+          In microgravity, crew members typically spend approximately two hours daily performing resistive (ARED) and cardiovascular (T2 treadmill / CEVIS cycle) exercises. This daily regimen preserves bone mineral density, maintains cardiac volume, and counteracts muscular atrophy. Two hours is an operational reference and may be tailored per crew member; general exercise targets are not medical prescriptions for every individual.
+        </p>
+        <a
+          href="https://www.nasa.gov/hrp/hazards/gravity-fields/"
+          target="_blank"
+          rel="noreferrer"
+          className="research-link"
+        >
+          NASA HRP Gravity Fields &amp; Bone Loss Research ↗
+        </a>
       </section>
 
       {/* Manual Log Modal */}

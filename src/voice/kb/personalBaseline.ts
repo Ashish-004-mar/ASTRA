@@ -170,7 +170,7 @@ export const personalBaselineEntries: KnowledgeEntry[] = [
     questionHinglish: ["circadian variation baseline astra", "day night rhythm biological clock"],
     keywords: ["circadian", "diurnal", "rhythm", "cycle", "biological", "clock"],
     answerEn:
-      "Biometrics vary systematically across circadian phases—heart rate naturally drops during nocturnal rest and peaks during mid-afternoon work cycles. ASTRA bins telemetry by subjective mission mission-clock hours, comparing diurnal readings against matching circadian time-windows.",
+      "Biometrics vary systematically across circadian phases—heart rate naturally drops during nocturnal rest and peaks during mid-afternoon work cycles. ASTRA bins telemetry by subjective mission mission-clock hours, comparing diurnal observations against matching circadian time-windows.",
     answerHi:
       "मानव शरीर में हृदय गति और तापमान दिन में अधिक और रात में स्वाभाविक रूप से कम होते हैं। ASTRA 24 घंटे के चक्र को समय-अंतरालों में बांटता है और दिन के आंकड़ों की तुलना दिन के बेसलाइन से तथा रात के आंकड़ों की रात से करता है।",
   },
@@ -204,7 +204,7 @@ export const personalBaselineEntries: KnowledgeEntry[] = [
     id: "pb-15",
     category: "baseline",
     intent: "separate_resting_exercise",
-    questionEn: "Why does ASTRA separate resting readings from exercise telemetry?",
+    questionEn: "Why does ASTRA separate resting observations from exercise telemetry?",
     questionHi: "ASTRA व्यायाम और विश्राम के टेलीमेट्री डेटा को अलग क्यों रखता है?",
     questionHinglish: ["exercise aur rest data alag kyu hota hai", "resting vs workout telemetry"],
     keywords: ["exercise", "resting", "telemetry", "workout", "ared", "treadmill"],

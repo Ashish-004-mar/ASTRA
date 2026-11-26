@@ -369,7 +369,10 @@ export async function testOfflineReadiness(): Promise<OfflineCheckItem[]> {
   let hasDonkiCache = false;
   if (typeof window !== "undefined") {
     try {
-      hasDonkiCache = !!localStorage.getItem("astra_weather_cache");
+      hasDonkiCache = !!(
+        localStorage.getItem("astra-space-cache") ||
+        localStorage.getItem("astra_weather_cache")
+      );
     } catch {
       hasDonkiCache = false;
     }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -28,21 +28,105 @@ export default function HealthChart() {
   };
   const hours = hoursMap[range] || 24;
 
-  const data =
-    metric === "sleep"
-      ? mission.nights
-          .filter(
-            (n) =>
-              range === "ALL" ||
-              n.day >= mission.day - Math.max(0, Math.floor(hours / 24) - 1),
-          )
-          .map((n) => ({ label: `Day ${n.day}`, value: n.sleep }))
-      : mission.history
-          .filter((r) => range === "ALL" || r.hour > mission.hour - hours)
-          .map((r) => ({
-            label: `D${r.day} ${String(((r.hour % 24) + 24) % 24).padStart(2, "0")}:00`,
-            value: r[metric],
-          }));
+  const data = useMemo(() => {
+    if (metric === "sleep") {
+      const daysCount =
+        range === "6H" || range === "24H"
+          ? 2
+          : range === "7D"
+            ? 7
+            : range === "30D"
+              ? 30
+              : 999;
+      return mission.nights
+        .filter(
+          (n) =>
+            range === "ALL" ||
+            n.day >= mission.day - daysCount + 1,
+        )
+        .map((n) => ({ label: `Day ${n.day}`, value: n.sleep }));
+    }
+
+    const filtered = mission.history.filter(
+      (r) => range === "ALL" || r.hour > mission.hour - hours,
+    );
+
+    if (range === "6H" || range === "24H") {
+      return filtered.map((r) => ({
+        label: `${String(((r.hour % 24) + 24) % 24).padStart(2, "0")}:00`,
+        value: r[metric],
+      }));
+    }
+
+    if (range === "7D") {
+      // Sample every 4 hours for a smooth 7-day display (42 points instead of 168)
+      return filtered
+        .filter((_, idx) => idx % 4 === 0 || idx === filtered.length - 1)
+        .map((r) => ({
+          label: `D${r.day} ${String(((r.hour % 24) + 24) % 24).padStart(2, "0")}:00`,
+          value: r[metric],
+        }));
+    }
+
+    // 30D or ALL: 1 representative midday sample per day (at 14:00) or last sample
+    return filtered
+      .filter(
+        (r, idx) =>
+          ((r.hour % 24) + 24) % 24 === 14 || idx === filtered.length - 1,
+      )
+      .map((r) => ({
+        label: `Day ${r.day}`,
+        value: r[metric],
+      }));
+  }, [metric, mission.nights, mission.history, mission.day, mission.hour, range, hours]);
+
+  const yAxisConfig = useMemo(() => {
+    switch (metric) {
+      case "hr":
+        return {
+          domain: [55, 95],
+          ticks: [60, 68, 75, 85, 95],
+          tickFormatter: (v: number) => `${Math.round(v)}`,
+        };
+      case "spo2":
+        return {
+          domain: [90, 100],
+          ticks: [90, 93, 96, 98, 100],
+          tickFormatter: (v: number) => `${Math.round(v)}%`,
+        };
+      case "sleep":
+        return {
+          domain: [4, 10],
+          ticks: [4, 6, 7.8, 8, 10],
+          tickFormatter: (v: number) => `${v}h`,
+        };
+      case "stress":
+        return {
+          domain: [0, 100],
+          ticks: [0, 25, 50, 75, 100],
+          tickFormatter: (v: number) => `${Math.round(v)}`,
+        };
+      case "activity":
+        return {
+          domain: [0, 100],
+          ticks: [0, 25, 50, 75, 85, 100],
+          tickFormatter: (v: number) => `${Math.round(v)}`,
+        };
+      default:
+        return {
+          domain: ["auto", "auto"],
+          ticks: undefined,
+          tickFormatter: (v: number) => `${v}`,
+        };
+    }
+  }, [metric]);
+
+  const samplingLabel = useMemo(() => {
+    if (metric === "sleep") return "NIGHTLY LOGS";
+    if (range === "6H" || range === "24H") return "1-HOUR INTERVALS";
+    if (range === "7D") return "4-HOUR SAMPLING";
+    return "DAILY SUMMARY";
+  }, [metric, range]);
 
   const difference = Math.round((current[metric] - baseline[metric]) * 10) / 10;
 
@@ -138,7 +222,7 @@ export default function HealthChart() {
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={data}
-              margin={{ top: 12, right: 12, left: -20, bottom: 4 }}
+              margin={{ top: 12, right: 16, left: 8, bottom: 4 }}
             >
               <defs>
                 <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
@@ -161,8 +245,12 @@ export default function HealthChart() {
               <YAxis
                 stroke="#82949e"
                 fontSize={10}
-                domain={["auto", "auto"]}
+                domain={yAxisConfig.domain as [number, number]}
+                ticks={yAxisConfig.ticks}
+                tickFormatter={yAxisConfig.tickFormatter}
+                width={38}
                 tickLine={false}
+                allowDecimals={metric === "sleep"}
               />
               <Tooltip
                 contentStyle={{
@@ -214,7 +302,7 @@ export default function HealthChart() {
             : "Compare repeated, comparable resting observations with your personal baseline. A single sample does not trigger an alert."}
         </p>
         <span className="sampling-frequency">
-          <Activity size={11} /> 1-HOUR DISCRETE INTERVALS
+          <Activity size={11} /> {samplingLabel}
         </span>
       </div>
     </section>

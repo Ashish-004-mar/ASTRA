@@ -126,7 +126,12 @@ export function generateWellnessCheckinPDF(record: WellnessCheckinRecord): jsPDF
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(7.5);
-  doc.text(`${record.readinessStatus} READINESS`, margin + 63, curY + 9.5, { align: "center" });
+  doc.text(
+    `${record.readinessStatus === "NOMINAL" ? "NORMAL" : record.readinessStatus} READINESS`,
+    margin + 63,
+    curY + 9.5,
+    { align: "center" },
+  );
 
   // Summary message
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);

@@ -49,104 +49,56 @@ export type MissionCareTab =
   | "resources";
 
 const TABS: { id: MissionCareTab; label: string; icon: typeof Siren }[] = [
-  { id: "emergency", label: "Emergency Assist", icon: Siren },
-  { id: "vitals", label: "Vitals Guide", icon: Activity },
-  { id: "assessment", label: "Triage & Symptoms", icon: ClipboardList },
-  { id: "environment", label: "Environment & Delay", icon: Globe },
-  { id: "crew", label: "Crew Roles", icon: Users },
-  { id: "equipment", label: "Medical Gear", icon: Box },
-  { id: "timeline", label: "Event Timeline", icon: Clock },
-  { id: "reminders", label: "Reminders", icon: Bell },
-  { id: "resources", label: "Offline Protocols", icon: BookOpen },
+  { id: "emergency", label: "Emergency Guide", icon: Siren },
+  { id: "vitals", label: "Check Vitals", icon: Activity },
+  { id: "equipment", label: "Medical Supplies & AED", icon: Box },
+  { id: "timeline", label: "Emergency Timeline", icon: Clock },
 ];
 
 export default function MissionCare({ subpage, setSubpage }: MissionCareProps) {
-  const [activeTab, setActiveTab] = useState<MissionCareTab>(() => {
-    if (
-      subpage === "vitals" ||
-      subpage === "assessment" ||
-      subpage === "environment" ||
-      subpage === "crew" ||
-      subpage === "equipment" ||
-      subpage === "timeline" ||
-      subpage === "reminders" ||
-      subpage === "resources"
-    ) {
-      return subpage;
-    }
-    return "emergency";
-  });
+  const [activeTab, setActiveTab] = useState<MissionCareTab>("emergency");
+  const [currentEnv, setCurrentEnv] = useState<MissionEnvironmentId>(getActiveEnvironment);
+  const [equipment] = useState<EmergencyEquipmentItem[]>(getEquipmentInventory);
 
-  const [currentEnv, setCurrentEnv] = useState<MissionEnvironmentId>(() => getActiveEnvironment());
-  const [equipment] = useState<EmergencyEquipmentItem[]>(() => getEquipmentInventory());
-
-  // Sync subpage prop changes from parent
   useEffect(() => {
-    if (
-      subpage &&
-      (subpage === "emergency" ||
-        subpage === "vitals" ||
-        subpage === "assessment" ||
-        subpage === "environment" ||
-        subpage === "crew" ||
-        subpage === "equipment" ||
-        subpage === "timeline" ||
-        subpage === "reminders" ||
-        subpage === "resources")
-    ) {
-      setActiveTab(subpage as MissionCareTab);
+    if (subpage) {
+      if (subpage === "emergency" || subpage === "care" || subpage === "emergency-help") {
+        setActiveTab("emergency");
+      } else if (subpage === "vitals") {
+        setActiveTab("vitals");
+      } else if (subpage === "assessment" || subpage === "triage") {
+        setActiveTab("assessment");
+      } else if (subpage === "environment" || subpage === "delay") {
+        setActiveTab("environment");
+      } else if (subpage === "crew") {
+        setActiveTab("crew");
+      } else if (subpage === "equipment" || subpage === "gear") {
+        setActiveTab("equipment");
+      } else if (subpage === "timeline" || subpage === "logs") {
+        setActiveTab("timeline");
+      } else if (subpage === "reminders") {
+        setActiveTab("reminders");
+      } else if (subpage === "resources" || subpage === "offline") {
+        setActiveTab("resources");
+      }
     }
   }, [subpage]);
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab as MissionCareTab);
+    // Keep subpage locked to emergency-help so parent SpaceSafetyPage does not reset to overview
     if (setSubpage) {
-      setSubpage(tab === "emergency" ? null : tab);
+      setSubpage("emergency-help");
     }
   };
 
-  const envInfo = MISSION_ENVIRONMENTS[currentEnv];
-
   return (
     <div className="missioncare-cockpit-frame">
-      {/* Top Training Drill Bar */}
-      <TrainingScenarioBar
-        onScenarioChange={(scenId) => {
-          if (scenId === "chest_pain_collapse") {
-            handleTabChange("emergency");
-          }
-        }}
-      />
+      {/* Top Interactive Training Bar */}
+      <TrainingScenarioBar onScenarioChange={() => handleTabChange("emergency")} />
 
-      {/* Cockpit Status Header Bar */}
-      <div className="cockpit-hud-bar">
-        <div className="hud-left-meta">
-          <div className="hud-badge status-ready">
-            <span className="live-dot" />
-            <span>MEDICAL ASSIST READY</span>
-          </div>
-
-          <div className="hud-badge env-indicator">
-            <Radio size={13} className="accent-cyan" />
-            <span>{envInfo.name}</span>
-            <small className="latency-tag">{envInfo.commLatencyMinutes}m 1-WAY DELAY</small>
-          </div>
-        </div>
-
-        <div className="hud-right-actions">
-          <button
-            type="button"
-            className={`hud-emergency-btn ${activeTab === "emergency" ? "active-alert" : ""}`}
-            onClick={() => handleTabChange("emergency")}
-          >
-            <Siren size={15} />
-            <span>RAPID EMERGENCY ASSIST</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main MissionCare Tab Bar */}
-      <nav className="missioncare-nav-bar" aria-label="MissionCare sections">
+      {/* Main MissionCare Tab Bar - Simplified 4 Core Tabs */}
+      <nav className="missioncare-nav-bar" aria-label="MissionCare sections" style={{ marginTop: "14px" }}>
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}

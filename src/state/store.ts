@@ -35,7 +35,7 @@ export const useStore = create<Store>()(
   persist(
     (set) => ({
       mission: initialMission(),
-      page: "Overview",
+      page: "HOME",
       entered: false,
       region: "Chest",
       metric: "hr",
@@ -47,7 +47,7 @@ export const useStore = create<Store>()(
       setSubpage: (subpage) => set({ subpage }),
       enter: () => set({ entered: true }),
       select: (region) => set({ region }),
-      trend: (metric) => set({ metric, page: "My Health" }),
+      trend: (metric) => set({ metric, page: "HEALTH", subpage: "heart-oxygen" }),
       scenario: (scenario) =>
         set((s) => ({ mission: { ...s.mission, scenario } })),
       run: (running) => set((s) => ({ mission: { ...s.mission, running } })),

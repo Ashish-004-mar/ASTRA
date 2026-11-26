@@ -135,7 +135,7 @@ export function analyzeBodyParts(
   }
 
   // Posture quality
-  let postureQuality = "NOMINAL";
+  let postureQuality = "NORMAL";
   if (jointAngles.shoulderTilt !== undefined) {
     if (jointAngles.shoulderTilt <= 4) {
       postureQuality = "ALIGNED (OPTIMAL)";

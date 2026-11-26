@@ -99,7 +99,7 @@ export const checkinReportsEntries: KnowledgeEntry[] = [
     questionHinglish: ["pdf report page 1 me kya hota hai", "page 1 mission health summary"],
     keywords: ["page", "1", "summary", "header", "metrics", "table", "status"],
     answerEn:
-      "Page 1 contains the Mission Health Summary: header with mission day, generation timestamp, health status badge (NOMINAL or ATTENTION), a comprehensive 5-metric comparison table showing current values, baselines, deltas, and statuses, followed by a flight surgeon summary.",
+      "Page 1 contains the Mission Health Summary: header with mission day, generation timestamp, health status badge (NORMAL or ATTENTION), a comprehensive 5-metric comparison table showing current values, baselines, deltas, and statuses, followed by a flight surgeon summary.",
     answerHi:
       "पेज 1 पर 'मिशन हेल्थ समरी' होती है: मिशन दिवस, समय, स्वास्थ्य स्थिति बैज, पांचों प्रमुख वाइटल्स की बेसलाइन तुलना तालिका और उड़ान सर्जन की प्राथमिक समीक्षा।",
   },

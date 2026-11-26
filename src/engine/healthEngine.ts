@@ -83,7 +83,7 @@ export function evaluate(m: Mission) {
       ? reasons
       : ["Your recent signals are within your usual pattern."],
     action: reasons.length
-      ? "Review your recovery routine and monitor your next readings."
+      ? "Review your recovery routine and monitor your next observations."
       : "Keep your usual rest, movement, and daily check-in routine.",
   };
 }

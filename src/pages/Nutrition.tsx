@@ -181,31 +181,29 @@ export default function Nutrition() {
   return (
     <div className="nutrition-page">
       {/* Floating Action Header Bar */}
-      <div className="nutrition-header-actions">
+      <div className="nutrition-header-actions" style={{ marginBottom: "24px" }}>
         <div className="title-area">
-          <div className="eyebrow">
-            <UtensilsCrossed size={12} /> ASTRA / CREW WELLNESS
+          <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", letterSpacing: "0.08em", fontWeight: 700, color: "#00f0ff", marginBottom: "6px" }}>
+            HEALTH <span style={{ color: "#94a3b8", padding: "0 4px" }}>/</span> FOOD
           </div>
-          <h1 className="page-heading">MISSION NUTRITION</h1>
-          <p className="page-subheading">
-            Fuel your body. Sustain your mission.
-            <span className="nasa-ref-tag">
-              NASA HRP RISK OF INADEQUATE FOOD & NUTRITION
-            </span>
+          <h1 className="page-heading" style={{ margin: "4px 0 8px 0", fontSize: "1.5rem", color: "#ffffff", fontWeight: 700 }}>Food &amp; Nutrition</h1>
+          <p className="page-subheading" style={{ margin: 0, color: "#94a3b8", fontSize: "0.95rem", lineHeight: 1.55 }}>
+            Track your meals, calories, protein, and daily food intake easily.
           </p>
         </div>
 
         {/* Floating Animated Buttons */}
-        <div className="floating-actions-row">
+        <div className="floating-actions-row" style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
           <motion.button
             className="button primary floating-button"
             whileHover={reduced ? {} : { y: -3, scale: 1.02 }}
             animate={reduced ? {} : { y: [0, -3, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
             onClick={() => setIsLogModalOpen(true)}
-            aria-label="Log a new meal"
+            aria-label="Add Food"
+            style={{ minHeight: "44px" }}
           >
-            <Plus size={16} /> <strong>+ LOG MEAL</strong>
+            <Plus size={16} /> <strong>+ Add Food</strong>
           </motion.button>
 
           <motion.button
@@ -213,8 +211,9 @@ export default function Nutrition() {
             whileHover={reduced ? {} : { y: -2 }}
             onClick={() => setActiveTab(activeTab === "inventory" ? "dashboard" : "inventory")}
             aria-label="View Galley Inventory"
+            style={{ minHeight: "44px" }}
           >
-            <Package size={15} /> VIEW INVENTORY
+            <Package size={15} /> View Inventory
           </motion.button>
 
           <motion.button
@@ -222,8 +221,9 @@ export default function Nutrition() {
             whileHover={reduced ? {} : { y: -2 }}
             onClick={() => setActiveTab(activeTab === "history" ? "dashboard" : "history")}
             aria-label="View Nutrition History"
+            style={{ minHeight: "44px" }}
           >
-            <History size={15} /> VIEW HISTORY
+            <History size={15} /> View History
           </motion.button>
         </div>
       </div>
@@ -253,11 +253,13 @@ export default function Nutrition() {
 
       {/* Galley Inventory View (when active) */}
       {activeTab === "inventory" && (
-        <section className="panel inventory-panel">
-          <div className="panel-heading">
+        <section className="panel inventory-panel" style={{ padding: "24px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.85)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+          <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
             <div>
-              <span className="eyebrow">GALLEY STORES</span>
-              <h2>Food Package Inventory & Stock Status</h2>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.85rem", letterSpacing: "0.08em", fontWeight: 700 }}>GALLEY STORES</span>
+              <h2 style={{ fontSize: "1.45rem", color: "#ffffff", fontWeight: 700, margin: "6px 0 0 0", letterSpacing: "normal" }}>
+                Food Package Inventory &amp; Stock Status
+              </h2>
             </div>
             <div className="inv-actions">
               <button
@@ -265,7 +267,7 @@ export default function Nutrition() {
                 onClick={() => {
                   restockInventory();
                   refreshData();
-                  setConfirmationNotice("Galley inventory restocked to nominal levels.");
+                  setConfirmationNotice("Galley inventory restocked to normal levels.");
                 }}
               >
                 <RefreshCw size={14} /> RESTOCK ALL
@@ -484,7 +486,7 @@ export default function Nutrition() {
 
               <div className="chart-container" style={{ width: "100%", height: 230 }}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={calorieData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <AreaChart data={calorieData} margin={{ top: 10, right: 10, left: 8, bottom: 0 }}>
                     <defs>
                       <linearGradient id="calGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.4} />
@@ -499,6 +501,7 @@ export default function Nutrition() {
                     <YAxis
                       stroke="#4b6171"
                       tick={{ fill: "#82949e", fontSize: 11 }}
+                      width={42}
                       domain={[0, 3000]}
                     />
                     <Tooltip
@@ -560,7 +563,7 @@ export default function Nutrition() {
 
               <div className="chart-container" style={{ width: "100%", height: 230 }}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={proteinData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <LineChart data={proteinData} margin={{ top: 10, right: 10, left: 8, bottom: 0 }}>
                     <XAxis
                       dataKey="name"
                       stroke="#4b6171"
@@ -569,6 +572,7 @@ export default function Nutrition() {
                     <YAxis
                       stroke="#4b6171"
                       tick={{ fill: "#82949e", fontSize: 11 }}
+                      width={38}
                       domain={[0, 130]}
                     />
                     <Tooltip
@@ -610,69 +614,83 @@ export default function Nutrition() {
           </div>
 
           {/* Interactive Meal Cards (Breakfast, Lunch, Dinner, Snack) */}
-          <section className="panel meal-cards-section">
-            <div className="panel-heading">
+          <section className="panel meal-cards-section" style={{ padding: "24px", borderRadius: "14px", marginTop: "24px", marginBottom: "24px", background: "rgba(10, 24, 34, 0.85)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+            <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "18px" }}>
               <div>
-                <span className="eyebrow">TODAY’S RECORDED MEALS</span>
-                <h2>Mission Day {currentDay} Galley Logs</h2>
+                <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.85rem", letterSpacing: "0.08em", fontWeight: 700 }}>
+                  TODAY’S RECORDED MEALS
+                </span>
+                <h2 style={{ fontSize: "1.4rem", color: "#ffffff", margin: "6px 0 0 0", fontWeight: 700 }}>
+                  Mission Day {currentDay} Galley Logs
+                </h2>
               </div>
-              <span className="tag">
-                <Clock size={12} /> {meals.length} LOGS RECORDED
+              <span className="tag" style={{ background: "rgba(0, 240, 255, 0.12)", color: "#00f0ff", border: "1px solid rgba(0, 240, 255, 0.35)", padding: "6px 12px", fontSize: "0.82rem", fontWeight: 700 }}>
+                <Clock size={14} style={{ marginRight: "4px" }} /> {meals.length} LOGS RECORDED
               </span>
             </div>
 
-            <div className="meal-types-grid">
+            <div className="meal-types-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px", marginTop: "18px" }}>
               {mealTypes.map((type) => {
                 const typeMeals = meals.filter((m) => m.mealType === type);
                 const typeCalories = typeMeals.reduce((acc, m) => acc + m.calories, 0);
                 const typeProtein = typeMeals.reduce((acc, m) => acc + m.protein, 0);
+                const displayTitle =
+                  type.toLowerCase() === "snack" ? "Snacks" : type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
 
                 return (
-                  <div key={type} className="meal-card">
-                    <div className="meal-card-header">
-                      <h3>{type.toUpperCase()}</h3>
-                      <span className={`status-pill ${typeMeals.length > 0 ? "logged" : "pending"}`}>
+                  <div key={type} className="meal-card" style={{ padding: "20px 22px", borderRadius: "12px", background: "rgba(12, 26, 36, 0.75)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+                    <div className="meal-card-header" style={{ marginBottom: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <h3 style={{ fontSize: "1.2rem", margin: 0, color: "#ffffff", fontWeight: 700 }}>{displayTitle}</h3>
+                      <span className={`status-pill ${typeMeals.length > 0 ? "logged" : "pending"}`} style={{ padding: "4px 10px", fontSize: "0.78rem", fontWeight: 700 }}>
                         {typeMeals.length > 0 ? "LOGGED" : "PENDING"}
                       </span>
                     </div>
 
                     {typeMeals.length === 0 ? (
-                      <p className="no-meal-text">No meal recorded yet.</p>
+                      <p className="no-meal-text" style={{ margin: "16px 0", color: "#64748b", fontSize: "0.92rem" }}>No meal recorded yet.</p>
                     ) : (
-                      <div className="meal-items-list">
+                      <div className="meal-items-list" style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "16px" }}>
                         {typeMeals.map((item) => (
-                          <div key={item.id} className="meal-item-row">
+                          <div key={item.id} className="meal-item-row" style={{ padding: "12px 14px", background: "rgba(16, 32, 44, 0.65)", borderRadius: "8px", border: "1px solid rgba(151, 189, 196, 0.18)" }}>
                             <div className="item-info">
-                              <strong className="item-name">{item.foodName}</strong>
-                              <span className="item-meta">
-                                {item.servingQuantity}x · {item.timeStr} · {item.calories} kcal · {item.protein}g protein
-                              </span>
-                              {item.notes && <small className="item-notes">"{item.notes}"</small>}
+                              <strong className="item-name" style={{ fontSize: "1rem", color: "#ffffff", display: "block" }}>{item.foodName}</strong>
+                              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "5px", fontSize: "0.88rem", color: "#94a3b8" }}>
+                                <span style={{ color: "#38bdf8", fontWeight: 700 }}>{item.calories} kcal</span>
+                                <span>•</span>
+                                <span style={{ color: "#34d399", fontWeight: 700 }}>{item.protein}g protein</span>
+                                <span>•</span>
+                                <span>Qty: {item.servingQuantity}</span>
+                                <span>•</span>
+                                <span>{item.timeStr}</span>
+                              </div>
+                              {item.notes && <p className="item-notes" style={{ margin: "5px 0 0 0", fontSize: "0.86rem", color: "#8da4ae", fontStyle: "italic" }}>"{item.notes}"</p>}
                             </div>
                             <button
                               className="item-delete-btn"
                               onClick={() => handleDeleteMeal(item.id)}
                               aria-label={`Remove ${item.foodName}`}
                               title="Delete entry"
+                              style={{ minHeight: "36px", minWidth: "36px" }}
                             >
-                              <Trash2 size={13} />
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         ))}
                       </div>
                     )}
 
-                    <div className="meal-card-footer">
-                      <div className="meal-totals">
-                        <span>{typeCalories} kcal</span>
-                        <span>{typeProtein}g protein</span>
+                    <div className="meal-card-footer" style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid rgba(151, 189, 196, 0.15)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+                      <div className="meal-totals" style={{ fontSize: "0.9rem", color: "#94a3b8" }}>
+                        <span style={{ marginRight: "10px" }}>Total: <strong style={{ color: "#ffffff" }}>{typeCalories}</strong> kcal</span>
+                        <span><strong style={{ color: "#ffffff" }}>{typeProtein}</strong>g protein</span>
                       </div>
                       <button
-                        className="button text-btn add-item-btn"
+                        className="button outline small-btn add-item-btn"
                         onClick={() => {
                           setSelectedMealType(type);
                           setIsLogModalOpen(true);
                         }}
+                        style={{ minHeight: "40px", padding: "6px 14px", fontSize: "0.88rem", fontWeight: 600 }}
                       >
                         + Add Food
                       </button>
@@ -684,23 +702,23 @@ export default function Nutrition() {
           </section>
 
           {/* Today's Nutrition Status & Recommendations */}
-          <section className="panel status-panel">
-            <div className="status-flex-row">
-              <div className="status-icon-box">
-                <ShieldCheck size={24} className="accent-mint" />
+          <section className="panel status-panel" style={{ padding: "24px", borderRadius: "14px", marginTop: "24px", marginBottom: "24px", background: "rgba(10, 24, 34, 0.85)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+            <div className="status-flex-row" style={{ display: "flex", alignItems: "flex-start", gap: "18px", flexWrap: "wrap" }}>
+              <div className="status-icon-box" style={{ padding: "12px", borderRadius: "10px", background: "rgba(16, 185, 129, 0.12)", border: "1px solid rgba(16, 185, 129, 0.3)" }}>
+                <ShieldCheck size={28} className="accent-mint" />
               </div>
-              <div className="status-info">
-                <div className="eyebrow">
+              <div className="status-info" style={{ flex: 1, minWidth: "260px" }}>
+                <div className="eyebrow" style={{ fontSize: "0.85rem", letterSpacing: "0.08em", fontWeight: 700, color: "#7dd3fc" }}>
                   TODAY’S NUTRITION STATUS ·{" "}
-                  <span className={summary.status === "COMPLETE" ? "nominal-text" : "attention-text"}>
+                  <span className={summary.status === "COMPLETE" ? "nominal-text" : "attention-text"} style={{ fontWeight: 800 }}>
                     {summary.status}
                   </span>
                 </div>
-                <h3>{summary.statusMessage}</h3>
-                <p>{summary.actionRecommendation}</p>
-                <small className="disclaimer-note">
+                <h3 style={{ fontSize: "1.25rem", color: "#ffffff", margin: "6px 0 8px 0", fontWeight: 700 }}>{summary.statusMessage}</h3>
+                <p style={{ fontSize: "0.95rem", color: "#c7d8dc", lineHeight: 1.55, margin: "0 0 10px 0" }}>{summary.actionRecommendation}</p>
+                <p className="disclaimer-note" style={{ fontSize: "0.85rem", color: "#94a3b8", lineHeight: 1.5, margin: 0 }}>
                   ASTRA nutrition tracking is an astronaut self-assessment tool based on NASA HRP guidelines. It is not a clinical medical diagnostic system.
-                </small>
+                </p>
               </div>
             </div>
           </section>
@@ -743,14 +761,21 @@ export default function Nutrition() {
 
       {/* Meal History View */}
       {activeTab === "history" && (
-        <section className="panel history-panel">
-          <div className="panel-heading">
+        <section className="panel history-panel" style={{ padding: "24px", borderRadius: "14px", background: "rgba(10, 24, 34, 0.85)", border: "1px solid rgba(151, 189, 196, 0.2)" }}>
+          <div className="panel-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
             <div>
-              <span className="eyebrow">CHRONOLOGICAL LOG</span>
-              <h2>Comprehensive Meal & Galley History</h2>
+              <span className="eyebrow" style={{ color: "#00f0ff", fontSize: "0.85rem", letterSpacing: "0.08em", fontWeight: 700 }}>CHRONOLOGICAL LOG</span>
+              <h2 style={{ fontSize: "1.5rem", color: "#ffffff", fontWeight: 700, margin: "6px 0 0 0", letterSpacing: "normal" }}>
+                Comprehensive Meal &amp; Galley History
+              </h2>
             </div>
-            <button className="icon-button" onClick={() => setActiveTab("dashboard")}>
-              <X size={16} />
+            <button
+              className="button outline small-btn"
+              onClick={() => setActiveTab("dashboard")}
+              style={{ minHeight: "38px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+              aria-label="Close history view"
+            >
+              <X size={16} /> Close History
             </button>
           </div>
 

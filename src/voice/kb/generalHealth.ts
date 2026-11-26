@@ -39,9 +39,9 @@ export const generalHealthEntries: KnowledgeEntry[] = [
     keywords: ["overall", "status", "health", "condition", "today", "samagra", "swasthya"],
     isDynamic: true,
     answerEn: (ctx) =>
-      `Today's overall crew health status is evaluated as ${ctx.healthStatus}. ${ctx.healthReasons.join(" ")} Operational recommendation: ${ctx.healthAction}`,
+      `Today's overall crew health status is evaluated as ${ctx.healthStatus === "NOMINAL" ? "NORMAL" : ctx.healthStatus}. ${ctx.healthReasons.join(" ")} Operational recommendation: ${ctx.healthAction}`,
     answerHi: (ctx) =>
-      `आज आपकी समग्र स्वास्थ्य स्थिति ${ctx.healthStatus === "NOMINAL" ? "सामान्य (NOMINAL)" : "ध्यानाकर्षण (ATTENTION)"} आंकी गई है। ${ctx.healthReasons.join(" ")} उड़ान सर्जन की सिफारिश: ${ctx.healthAction}`,
+      `आज आपकी समग्र स्वास्थ्य स्थिति ${ctx.healthStatus === "NOMINAL" ? "सामान्य (NORMAL)" : "ध्यानाकर्षण (ATTENTION)"} आंकी गई है। ${ctx.healthReasons.join(" ")} उड़ान सर्जन की सिफारिश: ${ctx.healthAction}`,
   },
   {
     id: "gh-04",
@@ -54,7 +54,7 @@ export const generalHealthEntries: KnowledgeEntry[] = [
     isDynamic: true,
     answerEn: (ctx) =>
       ctx.healthStatus === "NOMINAL"
-        ? "No active physiological warnings. All simulated biometric signals—heart rate, arterial oxygenation, sleep architecture, and stress recovery—are within nominal operational tolerances."
+        ? "No active physiological warnings. All simulated biometric signals—heart rate, arterial oxygenation, sleep architecture, and stress recovery—are within normal operational tolerances."
         : `Active Attention Flag: ${ctx.healthReasons[0] || "Elevated physiological drift observed"}. Flight Surgeon Action: ${ctx.healthAction}`,
     answerHi: (ctx) =>
       ctx.healthStatus === "NOMINAL"

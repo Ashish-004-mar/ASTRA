@@ -665,10 +665,12 @@ export function SpaceBackground({ large = false }: { large?: boolean }) {
     <div
       className={"space-background " + (large ? "large" : "")}
       aria-hidden="true"
+      style={{ pointerEvents: "none" }}
     >
       {supported && (
         <Boundary>
           <Canvas
+            style={{ pointerEvents: "none" }}
             dpr={quality === "low" ? 1 : [1, 1.5]}
             camera={{ position: [0, 0, 8], fov: 45 }}
             frameloop="always"

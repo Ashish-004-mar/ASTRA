@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   Mic,
   MicOff,
@@ -210,7 +211,7 @@ export default function AstraVoicePanel() {
       ? knowledgeBase.slice(0, 8)
       : getEntriesByCategory(selectedCategory).slice(0, 8);
 
-  return (
+  const panel = (
     <>
       {/* Floating Action Trigger Button */}
       <button
@@ -508,4 +509,9 @@ export default function AstraVoicePanel() {
       )}
     </>
   );
+
+  if (typeof document !== "undefined" && document.body) {
+    return createPortal(panel, document.body);
+  }
+  return panel;
 }
